@@ -1,0 +1,1934 @@
+[
+  {
+    "id": "note_001",
+    "title": "潮流穿搭 | 抓住时尚的尾巴，春季搭配秘籍大公开！",
+    "content": "咱时候开始报名呀",
+    "type": "VIDEO",
+    "authorId": "user_current",
+    "coverImage": "image/穿搭.jpg",
+    "images": [
+      "image/穿搭.jpg",
+      "image/scenery1.jpg",
+      "image/scenery2.jpg"
+    ],
+    "tags": [
+      "穿搭",
+      "时尚",
+      "春季"
+    ],
+    "topics": [
+      "#潮流穿搭"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 1580,
+    "commentCount": 130,
+    "shareCount": 70,
+    "collectCount": 350,
+    "viewCount": 11580,
+    "isLiked": false,
+    "isCollected": true,
+    "createdAt": "2025-11-20T10:00:00Z"
+  },
+  {
+    "id": "note_006",
+    "title": "家常美食 | 10分钟快手菜，营养美味两不误！",
+    "content": "忙碌的一天，回家给自己做一份快手菜，简单又美味，犒劳一下辛苦的自己。",
+    "type": "IMAGE",
+    "authorId": "user_006",
+    "coverImage": "image/美食.jpg",
+    "images": [
+      "image/美食.jpg"
+    ],
+    "tags": [
+      "美食",
+      "家常菜",
+      "快手"
+    ],
+    "topics": [
+      "#家常美食"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 3200,
+    "commentCount": 280,
+    "shareCount": 180,
+    "collectCount": 890,
+    "viewCount": 25000,
+    "isLiked": true,
+    "isCollected": true,
+    "createdAt": "2025-11-21T10:00:00Z"
+  },
+  {
+    "id": "note_011",
+    "title": "学习方法 | 告别死记硬背，高效学习秘籍大放送！",
+    "content": "传统的死记硬背已经out了，现在是高效学习的时代，掌握正确的学习方法，事半功倍。",
+    "type": "IMAGE",
+    "authorId": "user_001",
+    "coverImage": "image/学习.jpg",
+    "images": [
+      "image/学习.jpg"
+    ],
+    "tags": [
+      "学习",
+      "方法",
+      "高效"
+    ],
+    "topics": [
+      "#学习方法"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 4200,
+    "commentCount": 380,
+    "shareCount": 250,
+    "collectCount": 1100,
+    "viewCount": 35000,
+    "isLiked": true,
+    "isCollected": true,
+    "createdAt": "2025-11-22T10:00:00Z"
+  },
+  {
+    "id": "note_016",
+    "title": "旅行攻略 | 探索国内小众景点，避开人山人海！",
+    "content": "厌倦了热门景点的人潮涌动，不如去探索一些小众秘境，感受不一样的风景。",
+    "type": "IMAGE",
+    "authorId": "user_006",
+    "coverImage": "image/旅行.jpg",
+    "images": [
+      "image/旅行.jpg"
+    ],
+    "tags": [
+      "旅行",
+      "攻略",
+      "小众"
+    ],
+    "topics": [
+      "#旅行攻略"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 5200,
+    "commentCount": 480,
+    "shareCount": 350,
+    "collectCount": 1500,
+    "viewCount": 45000,
+    "isLiked": true,
+    "isCollected": true,
+    "createdAt": "2025-11-23T10:00:00Z"
+  },
+  {
+    "id": "note_021",
+    "title": "科学解密 | 宇宙的奥秘，我们知道的太少了！",
+    "content": "宇宙浩瀚无垠，人类对它的探索从未停止，每一个发现都让人类对宇宙有更深的理解。",
+    "type": "IMAGE",
+    "authorId": "user_001",
+    "coverImage": "image/科普.jpg",
+    "images": [
+      "image/科普.jpg"
+    ],
+    "tags": [
+      "科普",
+      "科学",
+      "宇宙"
+    ],
+    "topics": [
+      "#科学解密"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 6200,
+    "commentCount": 580,
+    "shareCount": 450,
+    "collectCount": 2500,
+    "viewCount": 65000,
+    "isLiked": true,
+    "isCollected": true,
+    "createdAt": "2025-11-24T10:00:00Z"
+  },
+  {
+    "id": "note_026",
+    "title": "家居好物 | 提升幸福感的居家小物件！",
+    "content": "家是港湾，是放松身心的地方，用一些小物件来装饰你的家，让它充满温馨。",
+    "type": "IMAGE",
+    "authorId": "user_006",
+    "coverImage": "image/家居.jpg",
+    "images": [
+      "image/家居.jpg"
+    ],
+    "tags": [
+      "家居",
+      "好物",
+      "幸福感"
+    ],
+    "topics": [
+      "#家居好物"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 3200,
+    "commentCount": 280,
+    "shareCount": 180,
+    "collectCount": 890,
+    "viewCount": 25000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-25T10:00:00Z"
+  },
+  {
+    "id": "note_031",
+    "title": "职场技能 | 快速提升工作效率的几个小技巧！",
+    "content": "在职场中，效率是王道，掌握一些提高工作效率的小技巧，让你事半功倍。",
+    "type": "IMAGE",
+    "authorId": "user_001",
+    "coverImage": "image/职场.jpg",
+    "images": [
+      "image/职场.jpg"
+    ],
+    "tags": [
+      "职场",
+      "技能",
+      "效率"
+    ],
+    "topics": [
+      "#职场技能"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 4200,
+    "commentCount": 380,
+    "shareCount": 250,
+    "collectCount": 1100,
+    "viewCount": 35000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-26T10:00:00Z"
+  },
+  {
+    "id": "note_036",
+    "title": "漫画推荐 | 近期超火的国漫，你追了吗？",
+    "content": "国漫正在崛起，越来越多优秀的国产漫画作品受到了大家的喜爱，你追了吗？",
+    "type": "IMAGE",
+    "authorId": "user_006",
+    "coverImage": "image/漫画.jpg",
+    "images": [
+      "image/漫画.jpg"
+    ],
+    "tags": [
+      "漫画",
+      "推荐",
+      "国漫"
+    ],
+    "topics": [
+      "#漫画推荐"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 3200,
+    "commentCount": 280,
+    "shareCount": 180,
+    "collectCount": 890,
+    "viewCount": 25000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-27T10:00:00Z"
+  },
+  {
+    "id": "note_041",
+    "title": "彩妆教程 | 新手必备，手残党也能学会的日常妆！",
+    "content": "新手学化妆，最怕的就是手残，其实只要掌握基础步骤，你也能画出精致妆容。",
+    "type": "IMAGE",
+    "authorId": "user_001",
+    "coverImage": "image/彩妆.jpg",
+    "images": [
+      "image/彩妆.jpg"
+    ],
+    "tags": [
+      "彩妆",
+      "教程",
+      "新手"
+    ],
+    "topics": [
+      "#彩妆教程"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 4200,
+    "commentCount": 380,
+    "shareCount": 250,
+    "collectCount": 1100,
+    "viewCount": 35000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-28T10:00:00Z"
+  },
+  {
+    "id": "note_046",
+    "title": "摄影技巧 | 手机也能拍出大片感！",
+    "content": "手机也能拍出大片感，只要掌握构图、光线、后期处理的技巧，你的照片也能惊艳朋友圈。",
+    "type": "IMAGE",
+    "authorId": "user_006",
+    "coverImage": "image/摄影.jpg",
+    "images": [
+      "image/摄影.jpg"
+    ],
+    "tags": [
+      "摄影",
+      "技巧",
+      "手机"
+    ],
+    "topics": [
+      "#摄影技巧"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 5200,
+    "commentCount": 480,
+    "shareCount": 350,
+    "collectCount": 1500,
+    "viewCount": 45000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-29T10:00:00Z"
+  },
+  {
+    "id": "note_002",
+    "title": "穿搭技巧 | 一衣多穿，打造百变风格！",
+    "content": "已关注，求分享",
+    "type": "IMAGE",
+    "authorId": "user_current",
+    "coverImage": "image/穿搭.jpg",
+    "images": [
+      "image/穿搭.jpg",
+      "image/scenery3.jpg",
+      "image/scenery4.jpg"
+    ],
+    "tags": [
+      "穿搭",
+      "技巧",
+      "百变"
+    ],
+    "topics": [
+      "#一衣多穿"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 2340,
+    "commentCount": 210,
+    "shareCount": 120,
+    "collectCount": 560,
+    "viewCount": 17890,
+    "isLiked": true,
+    "isCollected": true,
+    "createdAt": "2025-11-20T11:00:00Z"
+  },
+  {
+    "id": "note_007",
+    "title": "烘焙分享 | 亲手制作甜蜜小点心，周末治愈时光！",
+    "content": "周末的午后，阳光正好，约上三五好友，一起享受烘焙的乐趣，甜点香气弥漫。",
+    "type": "IMAGE",
+    "authorId": "user_007",
+    "coverImage": "image/美食.jpg",
+    "images": [
+      "image/美食.jpg"
+    ],
+    "tags": [
+      "美食",
+      "烘焙",
+      "甜点"
+    ],
+    "topics": [
+      "#烘焙分享"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 2800,
+    "commentCount": 250,
+    "shareCount": 160,
+    "collectCount": 780,
+    "viewCount": 22000,
+    "isLiked": false,
+    "isCollected": true,
+    "createdAt": "2025-11-21T11:00:00Z"
+  },
+  {
+    "id": "note_012",
+    "title": "考研攻略 | 一战上岸经验分享，少走弯路！",
+    "content": "考研是一场持久战，不仅需要毅力，更需要科学的复习方法和心态调整。",
+    "type": "IMAGE",
+    "authorId": "user_002",
+    "coverImage": "image/学习.jpg",
+    "images": [
+      "image/学习.jpg"
+    ],
+    "tags": [
+      "学习",
+      "考研",
+      "经验"
+    ],
+    "topics": [
+      "#考研攻略"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 3800,
+    "commentCount": 350,
+    "shareCount": 220,
+    "collectCount": 980,
+    "viewCount": 31000,
+    "isLiked": false,
+    "isCollected": true,
+    "createdAt": "2025-11-22T11:00:00Z"
+  },
+  {
+    "id": "note_017",
+    "title": "毕业旅行 | 青春不散场，和姐妹一起去远方！",
+    "content": "毕业旅行，是对青春最好的告别，和朋友们一起去远方，留下美好的回忆。",
+    "type": "IMAGE",
+    "authorId": "user_007",
+    "coverImage": "image/旅行.jpg",
+    "images": [
+      "image/旅行.jpg"
+    ],
+    "tags": [
+      "旅行",
+      "毕业",
+      "青春"
+    ],
+    "topics": [
+      "#毕业旅行"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 4800,
+    "commentCount": 450,
+    "shareCount": 320,
+    "collectCount": 1300,
+    "viewCount": 41000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-23T11:00:00Z"
+  },
+  {
+    "id": "note_022",
+    "title": "健康科普 | 熬夜真的会猝死吗？真相让人震惊！",
+    "content": "熬夜是现代人的通病，但你知道熬夜对身体的危害有多大吗？科学告诉你真相。",
+    "type": "IMAGE",
+    "authorId": "user_002",
+    "coverImage": "image/科普.jpg",
+    "images": [
+      "image/科普.jpg"
+    ],
+    "tags": [
+      "科普",
+      "健康",
+      "熬夜"
+    ],
+    "topics": [
+      "#健康科普"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 5800,
+    "commentCount": 550,
+    "shareCount": 420,
+    "collectCount": 2300,
+    "viewCount": 61000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-24T11:00:00Z"
+  },
+  {
+    "id": "note_027",
+    "title": "装修日记 | 小户型也能装出大空间！",
+    "content": "小户型也能拥有大空间感，只要合理规划，巧妙设计，你的家也能变大。",
+    "type": "IMAGE",
+    "authorId": "user_007",
+    "coverImage": "image/家居.jpg",
+    "images": [
+      "image/家居.jpg"
+    ],
+    "tags": [
+      "家居",
+      "装修",
+      "小户型"
+    ],
+    "topics": [
+      "#装修日记"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 2800,
+    "commentCount": 250,
+    "shareCount": 160,
+    "collectCount": 780,
+    "viewCount": 22000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-25T11:00:00Z"
+  },
+  {
+    "id": "note_032",
+    "title": "面试攻略 | 拿到Dream Offer，这些你必须知道！",
+    "content": "面试是进入职场的敲门砖，如何在面试中脱颖而出，拿到心仪的offer？",
+    "type": "IMAGE",
+    "authorId": "user_002",
+    "coverImage": "image/职场.jpg",
+    "images": [
+      "image/职场.jpg"
+    ],
+    "tags": [
+      "职场",
+      "面试",
+      "攻略"
+    ],
+    "topics": [
+      "#面试攻略"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 3800,
+    "commentCount": 350,
+    "shareCount": 220,
+    "collectCount": 980,
+    "viewCount": 31000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-26T11:00:00Z"
+  },
+  {
+    "id": "note_037",
+    "title": "二次元世界 | 盘点那些年我们追过的动漫男神女神！",
+    "content": "二次元的世界充满了无限可能，那些动漫中的男神女神，成为了我们青春的回忆。",
+    "type": "IMAGE",
+    "authorId": "user_007",
+    "coverImage": "image/漫画.jpg",
+    "images": [
+      "image/漫画.jpg"
+    ],
+    "tags": [
+      "漫画",
+      "二次元",
+      "动漫"
+    ],
+    "topics": [
+      "#二次元"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 2800,
+    "commentCount": 250,
+    "shareCount": 160,
+    "collectCount": 780,
+    "viewCount": 22000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-27T11:00:00Z"
+  },
+  {
+    "id": "note_042",
+    "title": "口红试色 | 秋冬热门色号大测评！",
+    "content": "口红是每个女生的必备单品，不同色号的口红能打造出不同的风格和气质。",
+    "type": "IMAGE",
+    "authorId": "user_002",
+    "coverImage": "image/彩妆.jpg",
+    "images": [
+      "image/彩妆.jpg"
+    ],
+    "tags": [
+      "彩妆",
+      "口红",
+      "试色"
+    ],
+    "topics": [
+      "#口红试色"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 3800,
+    "commentCount": 350,
+    "shareCount": 220,
+    "collectCount": 980,
+    "viewCount": 31000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-28T11:00:00Z"
+  },
+  {
+    "id": "note_047",
+    "title": "风光摄影 | 记录大自然的鬼斧神工，美到窒息！",
+    "content": "大自然是最好的摄影师，用镜头记录下那些壮丽的风景，感受大自然的魅力。",
+    "type": "IMAGE",
+    "authorId": "user_007",
+    "coverImage": "image/摄影.jpg",
+    "images": [
+      "image/摄影.jpg"
+    ],
+    "tags": [
+      "摄影",
+      "风光",
+      "自然"
+    ],
+    "topics": [
+      "#风光摄影"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 4800,
+    "commentCount": 450,
+    "shareCount": 320,
+    "collectCount": 1300,
+    "viewCount": 41000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-29T11:00:00Z"
+  },
+  {
+    "id": "note_003",
+    "title": "每日穿搭 | 简约而不简单，通勤约会两相宜！",
+    "content": "通勤穿搭也能穿出高级感，简约的款式搭配精致的配饰，让你轻松hold住各种场合。",
+    "type": "IMAGE",
+    "authorId": "user_current",
+    "coverImage": "image/穿搭.jpg",
+    "images": [
+      "image/穿搭.jpg",
+      "image/scenery5.jpg",
+      "image/scenery6.jpg"
+    ],
+    "tags": [
+      "穿搭",
+      "通勤",
+      "简约"
+    ],
+    "topics": [
+      "#每日穿搭"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 1980,
+    "commentCount": 180,
+    "shareCount": 90,
+    "collectCount": 480,
+    "viewCount": 14320,
+    "isLiked": false,
+    "isCollected": true,
+    "createdAt": "2025-11-20T12:00:00Z"
+  },
+  {
+    "id": "note_008",
+    "title": "美食探店 | 发现城市角落里的宝藏餐厅！",
+    "content": "城市里总有一些不为人知的美食小店，它们藏在巷子里，却有着让人惊喜的味道。",
+    "type": "IMAGE",
+    "authorId": "user_008",
+    "coverImage": "image/美食.jpg",
+    "images": [
+      "image/美食.jpg"
+    ],
+    "tags": [
+      "美食",
+      "探店",
+      "餐厅"
+    ],
+    "topics": [
+      "#美食探店"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 3500,
+    "commentCount": 320,
+    "shareCount": 200,
+    "collectCount": 950,
+    "viewCount": 28000,
+    "isLiked": true,
+    "isCollected": true,
+    "createdAt": "2025-11-21T12:00:00Z"
+  },
+  {
+    "id": "note_013",
+    "title": "英语学习 | 零基础也能轻松开口说英语！",
+    "content": "英语学习不再是难题，告别哑巴英语，从听、说、读、写四个方面全面提升。",
+    "type": "IMAGE",
+    "authorId": "user_003",
+    "coverImage": "image/学习.jpg",
+    "images": [
+      "image/学习.jpg"
+    ],
+    "tags": [
+      "学习",
+      "英语",
+      "零基础"
+    ],
+    "topics": [
+      "#英语学习"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 3500,
+    "commentCount": 310,
+    "shareCount": 200,
+    "collectCount": 850,
+    "viewCount": 28000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-22T12:00:00Z"
+  },
+  {
+    "id": "note_018",
+    "title": "穷游秘籍 | 花最少的钱，看最美的风景！",
+    "content": "谁说旅行一定要花很多钱？掌握穷游技巧，也能玩转世界。",
+    "type": "IMAGE",
+    "authorId": "user_008",
+    "coverImage": "image/旅行.jpg",
+    "images": [
+      "image/旅行.jpg"
+    ],
+    "tags": [
+      "旅行",
+      "穷游",
+      "省钱"
+    ],
+    "topics": [
+      "#穷游秘籍"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 4500,
+    "commentCount": 410,
+    "shareCount": 300,
+    "collectCount": 1150,
+    "viewCount": 38000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-23T12:00:00Z"
+  },
+  {
+    "id": "note_023",
+    "title": "生活常识 | 这些你每天都在做的事情，原来都是错的！",
+    "content": "我们每天都在做的事情，有些可能一直都是错的，这些生活常识，你都知道吗？",
+    "type": "IMAGE",
+    "authorId": "user_003",
+    "coverImage": "image/科普.jpg",
+    "images": [
+      "image/科普.jpg"
+    ],
+    "tags": [
+      "科普",
+      "生活",
+      "常识"
+    ],
+    "topics": [
+      "#生活常识"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 5500,
+    "commentCount": 510,
+    "shareCount": 400,
+    "collectCount": 2150,
+    "viewCount": 58000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-24T12:00:00Z"
+  },
+  {
+    "id": "note_028",
+    "title": "收纳技巧 | 告别杂乱，让你的家焕然一新！",
+    "content": "告别杂乱的家，从收纳开始，学会整理，让你的生活更有条理。",
+    "type": "IMAGE",
+    "authorId": "user_008",
+    "coverImage": "image/家居.jpg",
+    "images": [
+      "image/家居.jpg"
+    ],
+    "tags": [
+      "家居",
+      "收纳",
+      "整理"
+    ],
+    "topics": [
+      "#收纳技巧"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 3500,
+    "commentCount": 320,
+    "shareCount": 200,
+    "collectCount": 950,
+    "viewCount": 28000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-25T12:00:00Z"
+  },
+  {
+    "id": "note_033",
+    "title": "简历制作 | 打造一份吸睛简历，HR一眼看中你！",
+    "content": "一份优秀的简历，是你给HR的第一印象，如何制作一份吸睛的简历？",
+    "type": "IMAGE",
+    "authorId": "user_003",
+    "coverImage": "image/职场.jpg",
+    "images": [
+      "image/职场.jpg"
+    ],
+    "tags": [
+      "职场",
+      "简历",
+      "制作"
+    ],
+    "topics": [
+      "#简历制作"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 3500,
+    "commentCount": 310,
+    "shareCount": 200,
+    "collectCount": 850,
+    "viewCount": 28000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-26T12:00:00Z"
+  },
+  {
+    "id": "note_038",
+    "title": "绘画教程 | 零基础学画漫画人物，超详细步骤！",
+    "content": "画漫画并不是一件难事，只要掌握了基础技巧，你也能画出自己的故事。",
+    "type": "IMAGE",
+    "authorId": "user_008",
+    "coverImage": "image/漫画.jpg",
+    "images": [
+      "image/漫画.jpg"
+    ],
+    "tags": [
+      "漫画",
+      "绘画",
+      "教程"
+    ],
+    "topics": [
+      "#绘画教程"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 3500,
+    "commentCount": 320,
+    "shareCount": 200,
+    "collectCount": 950,
+    "viewCount": 28000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-27T12:00:00Z"
+  },
+  {
+    "id": "note_043",
+    "title": "眼影画法 | 大地色眼影N种画法，轻松打造深邃眼妆！",
+    "content": "眼影是眼妆的灵魂，大地色眼影百搭又实用，轻松打造深邃迷人的双眼。",
+    "type": "IMAGE",
+    "authorId": "user_003",
+    "coverImage": "image/彩妆.jpg",
+    "images": [
+      "image/彩妆.jpg"
+    ],
+    "tags": [
+      "彩妆",
+      "眼影",
+      "画法"
+    ],
+    "topics": [
+      "#眼影画法"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 3500,
+    "commentCount": 310,
+    "shareCount": 200,
+    "collectCount": 850,
+    "viewCount": 28000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-28T12:00:00Z"
+  },
+  {
+    "id": "note_048",
+    "title": "人像摄影 | 捕捉最美的你，打造氛围感大片！",
+    "content": "人像摄影，捕捉人物的情绪和故事，用光影勾勒出最美的瞬间。",
+    "type": "IMAGE",
+    "authorId": "user_008",
+    "coverImage": "image/摄影.jpg",
+    "images": [
+      "image/摄影.jpg"
+    ],
+    "tags": [
+      "摄影",
+      "人像",
+      "氛围感"
+    ],
+    "topics": [
+      "#人像摄影"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 4500,
+    "commentCount": 410,
+    "shareCount": 300,
+    "collectCount": 1150,
+    "viewCount": 38000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-29T12:00:00Z"
+  },
+  {
+    "id": "note_004",
+    "title": "时尚搭配 | 掌握色彩搭配，让你轻松成为人群焦点！",
+    "content": "色彩搭配是穿搭的灵魂，掌握好色彩的运用，你就是最靓的崽！",
+    "type": "IMAGE",
+    "authorId": "user_current",
+    "coverImage": "image/穿搭.jpg",
+    "images": [
+      "image/穿搭.jpg",
+      "image/scenery1.jpg",
+      "image/scenery3.jpg"
+    ],
+    "tags": [
+      "穿搭",
+      "色彩",
+      "时尚"
+    ],
+    "topics": [
+      "#时尚搭配"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 2880,
+    "commentCount": 260,
+    "shareCount": 150,
+    "collectCount": 720,
+    "viewCount": 21000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-20T13:00:00Z"
+  },
+  {
+    "id": "note_009",
+    "title": "健康饮食 | 低卡又美味，轻松拥有好身材！",
+    "content": "想要拥有健康好身材，管住嘴迈开腿是王道，当然，美味的健康餐也能帮你轻松实现。",
+    "type": "IMAGE",
+    "authorId": "user_009",
+    "coverImage": "image/美食.jpg",
+    "images": [
+      "image/美食.jpg"
+    ],
+    "tags": [
+      "美食",
+      "健康",
+      "低卡"
+    ],
+    "topics": [
+      "#健康饮食"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 2400,
+    "commentCount": 210,
+    "shareCount": 130,
+    "collectCount": 600,
+    "viewCount": 18000,
+    "isLiked": false,
+    "isCollected": true,
+    "createdAt": "2025-11-21T13:00:00Z"
+  },
+  {
+    "id": "note_014",
+    "title": "读书笔记 | 精读一本书，提升你的思维深度！",
+    "content": "阅读是获取知识的重要途径，精读一本书，不仅能增长知识，更能提升思考能力。",
+    "type": "IMAGE",
+    "authorId": "user_004",
+    "coverImage": "image/学习.jpg",
+    "images": [
+      "image/学习.jpg"
+    ],
+    "tags": [
+      "学习",
+      "读书",
+      "思维"
+    ],
+    "topics": [
+      "#读书笔记"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 2900,
+    "commentCount": 260,
+    "shareCount": 170,
+    "collectCount": 720,
+    "viewCount": 24000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-22T13:00:00Z"
+  },
+  {
+    "id": "note_019",
+    "title": "海岛度假 | 阳光沙滩比基尼，完美假期进行时！",
+    "content": "海风轻拂，椰林树影，在海岛度过一个悠闲的假期，是多么惬意的事情。",
+    "type": "IMAGE",
+    "authorId": "user_009",
+    "coverImage": "image/旅行.jpg",
+    "images": [
+      "image/旅行.jpg"
+    ],
+    "tags": [
+      "旅行",
+      "海岛",
+      "度假"
+    ],
+    "topics": [
+      "#海岛度假"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 5500,
+    "commentCount": 510,
+    "shareCount": 380,
+    "collectCount": 1600,
+    "viewCount": 50000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-23T13:00:00Z"
+  },
+  {
+    "id": "note_024",
+    "title": "自然探索 | 神秘的亚马逊雨林！",
+    "content": "亚马逊雨林是地球上最神秘的区域之一，这里生活着无数奇特的生物，等待着人类去探索。",
+    "type": "IMAGE",
+    "authorId": "user_004",
+    "coverImage": "image/科普.jpg",
+    "images": [
+      "image/科普.jpg"
+    ],
+    "tags": [
+      "科普",
+      "自然",
+      "探索"
+    ],
+    "topics": [
+      "#自然探索"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 6500,
+    "commentCount": 610,
+    "shareCount": 480,
+    "collectCount": 2700,
+    "viewCount": 70000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-24T13:00:00Z"
+  },
+  {
+    "id": "note_029",
+    "title": "软装搭配 | 打造温馨舒适的家！",
+    "content": "软装搭配是家居设计的灵魂，通过色彩、材质、家具的组合，打造出独特的居家风格。",
+    "type": "IMAGE",
+    "authorId": "user_009",
+    "coverImage": "image/家居.jpg",
+    "images": [
+      "image/家居.jpg"
+    ],
+    "tags": [
+      "家居",
+      "软装",
+      "搭配"
+    ],
+    "topics": [
+      "#软装搭配"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 2400,
+    "commentCount": 210,
+    "shareCount": 130,
+    "collectCount": 600,
+    "viewCount": 18000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-25T13:00:00Z"
+  },
+  {
+    "id": "note_034",
+    "title": "沟通技巧 | 职场达人教你如何有效沟通！",
+    "content": "沟通是职场中必不可少的技能，学会有效沟通，让你在职场中游刃有余。",
+    "type": "IMAGE",
+    "authorId": "user_004",
+    "coverImage": "image/职场.jpg",
+    "images": [
+      "image/职场.jpg"
+    ],
+    "tags": [
+      "职场",
+      "沟通",
+      "技巧"
+    ],
+    "topics": [
+      "#沟通技巧"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 2900,
+    "commentCount": 260,
+    "shareCount": 170,
+    "collectCount": 720,
+    "viewCount": 24000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-26T13:00:00Z"
+  },
+  {
+    "id": "note_039",
+    "title": "漫画故事 | 治愈系短篇漫画，温暖你的心！",
+    "content": "有些漫画故事，虽然短暂，却能带给我们深深的感动和思考，治愈我们的心灵。",
+    "type": "IMAGE",
+    "authorId": "user_009",
+    "coverImage": "image/漫画.jpg",
+    "images": [
+      "image/漫画.jpg"
+    ],
+    "tags": [
+      "漫画",
+      "故事",
+      "治愈"
+    ],
+    "topics": [
+      "#漫画故事"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 2400,
+    "commentCount": 210,
+    "shareCount": 130,
+    "collectCount": 600,
+    "viewCount": 18000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-27T13:00:00Z"
+  },
+  {
+    "id": "note_044",
+    "title": "底妆攻略 | 打造服帖无瑕底妆，告别卡粉浮粉！",
+    "content": "一个服帖无瑕的底妆，是完美妆容的基础，告别卡粉浮粉，拥有自然好气色。",
+    "type": "IMAGE",
+    "authorId": "user_004",
+    "coverImage": "image/彩妆.jpg",
+    "images": [
+      "image/彩妆.jpg"
+    ],
+    "tags": [
+      "彩妆",
+      "底妆",
+      "攻略"
+    ],
+    "topics": [
+      "#底妆攻略"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 2900,
+    "commentCount": 260,
+    "shareCount": 170,
+    "collectCount": 720,
+    "viewCount": 24000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-28T13:00:00Z"
+  },
+  {
+    "id": "note_049",
+    "title": "后期教程 | PS修图小技巧，让你的照片瞬间高大上！",
+    "content": "后期修图是摄影的二次创作，通过PS等工具，让你的照片更加出彩。",
+    "type": "IMAGE",
+    "authorId": "user_009",
+    "coverImage": "image/摄影.jpg",
+    "images": [
+      "image/摄影.jpg"
+    ],
+    "tags": [
+      "摄影",
+      "后期",
+      "教程"
+    ],
+    "topics": [
+      "#后期教程"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 5500,
+    "commentCount": 510,
+    "shareCount": 380,
+    "collectCount": 1600,
+    "viewCount": 50000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-29T13:00:00Z"
+  },
+  {
+    "id": "note_005",
+    "title": "学生党穿搭 | 平价也能穿出高级感，开学季必备！",
+    "content": "学生党也能穿出时尚感，平价单品也能搭配出大牌范儿！",
+    "type": "IMAGE",
+    "authorId": "user_current",
+    "coverImage": "image/穿搭.jpg",
+    "images": [
+      "image/穿搭.jpg",
+      "image/scenery2.jpg",
+      "image/scenery4.jpg"
+    ],
+    "tags": [
+      "穿搭",
+      "学生党",
+      "平价"
+    ],
+    "topics": [
+      "#学生党穿搭"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 1250,
+    "commentCount": 110,
+    "shareCount": 60,
+    "collectCount": 320,
+    "viewCount": 9870,
+    "isLiked": false,
+    "isCollected": true,
+    "createdAt": "2025-11-20T14:00:00Z"
+  },
+  {
+    "id": "note_010",
+    "title": "深夜食堂 | 一碗热腾腾的面，温暖你的胃和心！",
+    "content": "夜深人静，一碗热腾腾的面条，简单的食材却能带来最温暖的慰藉。",
+    "type": "IMAGE",
+    "authorId": "user_010",
+    "coverImage": "image/美食.jpg",
+    "images": [
+      "image/美食.jpg"
+    ],
+    "tags": [
+      "美食",
+      "深夜食堂",
+      "面条"
+    ],
+    "topics": [
+      "#深夜食堂"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 2900,
+    "commentCount": 270,
+    "shareCount": 170,
+    "collectCount": 820,
+    "viewCount": 23000,
+    "isLiked": true,
+    "isCollected": true,
+    "createdAt": "2025-11-21T14:00:00Z"
+  },
+  {
+    "id": "note_015",
+    "title": "技能提升 | 学习Python编程，打开你的职业新大门！",
+    "content": "学习一门新技能，可以为你的职业发展打开新的大门，编程就是其中之一。",
+    "type": "IMAGE",
+    "authorId": "user_005",
+    "coverImage": "image/学习.jpg",
+    "images": [
+      "image/学习.jpg"
+    ],
+    "tags": [
+      "学习",
+      "技能",
+      "编程"
+    ],
+    "topics": [
+      "#技能提升"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 4500,
+    "commentCount": 410,
+    "shareCount": 280,
+    "collectCount": 1200,
+    "viewCount": 38000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-22T14:00:00Z"
+  },
+  {
+    "id": "note_020",
+    "title": "自驾游记 | 驰骋在路上，感受自由与风！",
+    "content": "自驾游的乐趣在于自由，想走就走，想停就停，一路上的风景都是惊喜。",
+    "type": "IMAGE",
+    "authorId": "user_010",
+    "coverImage": "image/旅行.jpg",
+    "images": [
+      "image/旅行.jpg"
+    ],
+    "tags": [
+      "旅行",
+      "自驾",
+      "自由"
+    ],
+    "topics": [
+      "#自驾游"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 4900,
+    "commentCount": 460,
+    "shareCount": 330,
+    "collectCount": 1400,
+    "viewCount": 43000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-23T14:00:00Z"
+  },
+  {
+    "id": "note_025",
+    "title": "AI前沿 | 人工智能的未来，是福是祸？",
+    "content": "人工智能的发展日新月异，它将如何改变我们的生活和未来？这是个值得深思的问题。",
+    "type": "IMAGE",
+    "authorId": "user_005",
+    "coverImage": "image/科普.jpg",
+    "images": [
+      "image/科普.jpg"
+    ],
+    "tags": [
+      "科普",
+      "AI",
+      "未来"
+    ],
+    "topics": [
+      "#AI前沿"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 6800,
+    "commentCount": 650,
+    "shareCount": 500,
+    "collectCount": 2900,
+    "viewCount": 75000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-24T14:00:00Z"
+  },
+  {
+    "id": "note_030",
+    "title": "智能家居 | 开启未来生活模式！",
+    "content": "智能家居的普及，让我们的生活更加便捷舒适，动动手指就能掌控一切。",
+    "type": "IMAGE",
+    "authorId": "user_010",
+    "coverImage": "image/家居.jpg",
+    "images": [
+      "image/家居.jpg"
+    ],
+    "tags": [
+      "家居",
+      "智能",
+      "未来"
+    ],
+    "topics": [
+      "#智能家居"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 2900,
+    "commentCount": 270,
+    "shareCount": 170,
+    "collectCount": 820,
+    "viewCount": 23000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-25T14:00:00Z"
+  },
+  {
+    "id": "note_035",
+    "title": "时间管理 | 告别拖延症，成为时间的主人！",
+    "content": "时间管理是每个职场人都应该掌握的技能，告别拖延，让你的工作更有序。",
+    "type": "IMAGE",
+    "authorId": "user_005",
+    "coverImage": "image/职场.jpg",
+    "images": [
+      "image/职场.jpg"
+    ],
+    "tags": [
+      "职场",
+      "时间管理",
+      "拖延症"
+    ],
+    "topics": [
+      "#时间管理"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 4500,
+    "commentCount": 410,
+    "shareCount": 280,
+    "collectCount": 1200,
+    "viewCount": 38000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-26T14:00:00Z"
+  },
+  {
+    "id": "note_040",
+    "title": "动漫周边 | 那些让人爱不释手的动漫周边手办！",
+    "content": "动漫周边是二次元文化的延伸，那些精致的手办，让人爱不释手。",
+    "type": "IMAGE",
+    "authorId": "user_010",
+    "coverImage": "image/漫画.jpg",
+    "images": [
+      "image/漫画.jpg"
+    ],
+    "tags": [
+      "漫画",
+      "动漫",
+      "周边"
+    ],
+    "topics": [
+      "#动漫周边"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 2900,
+    "commentCount": 270,
+    "shareCount": 170,
+    "collectCount": 820,
+    "viewCount": 23000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-27T14:00:00Z"
+  },
+  {
+    "id": "note_045",
+    "title": "美妆分享 | 我的化妆包里有什么？平价好物大公开！",
+    "content": "打开你的化妆包，里面都有哪些平价好用的彩妆单品？分享你的私藏好物。",
+    "type": "IMAGE",
+    "authorId": "user_005",
+    "coverImage": "image/彩妆.jpg",
+    "images": [
+      "image/彩妆.jpg"
+    ],
+    "tags": [
+      "彩妆",
+      "美妆",
+      "分享"
+    ],
+    "topics": [
+      "#美妆分享"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 4500,
+    "commentCount": 410,
+    "shareCount": 280,
+    "collectCount": 1200,
+    "viewCount": 38000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-28T14:00:00Z"
+  },
+  {
+    "id": "note_050",
+    "title": "摄影器材 | 入门级相机推荐，开启你的摄影之旅！",
+    "content": "想要学习摄影，一台入门级相机是必不可少的，开启你的摄影之旅，记录生活中的美好。",
+    "type": "IMAGE",
+    "authorId": "user_010",
+    "coverImage": "image/摄影.jpg",
+    "images": [
+      "image/摄影.jpg"
+    ],
+    "tags": [
+      "摄影",
+      "器材",
+      "相机"
+    ],
+    "topics": [
+      "#摄影器材"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 4900,
+    "commentCount": 460,
+    "shareCount": 330,
+    "collectCount": 1400,
+    "viewCount": 43000,
+    "isLiked": true,
+    "isCollected": false,
+    "createdAt": "2025-11-29T14:00:00Z"
+  },
+  {
+    "id": "note_051",
+    "title": "运动鞋推荐 | 这几款运动鞋值得入手，舒适又百搭！",
+    "content": "作为运动爱好者，一双好的运动鞋非常重要。今天给大家推荐几款性价比超高的运动鞋，不仅舒适透气，而且颜值在线，日常穿搭也很百搭。",
+    "type": "IMAGE",
+    "authorId": "user_003",
+    "coverImage": "image/运动.jpg",
+    "images": [
+      "image/运动.jpg"
+    ],
+    "tags": [
+      "运动鞋",
+      "推荐",
+      "运动",
+      "穿搭"
+    ],
+    "topics": [
+      "#运动鞋推荐"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 3800,
+    "commentCount": 320,
+    "shareCount": 210,
+    "collectCount": 950,
+    "viewCount": 28000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-30T10:00:00Z"
+  },
+  {
+    "id": "note_052",
+    "title": "美妆教程 | 新手必看！日常淡妆化妆步骤详解",
+    "content": "很多新手小白不知道如何化妆，今天手把手教大家画一个简单的日常淡妆。从底妆到眉毛、眼妆、腮红、口红，每一步都详细讲解，包教包会！",
+    "type": "VIDEO",
+    "authorId": "user_005",
+    "coverImage": "image/彩妆.jpg",
+    "images": [
+      "image/彩妆.jpg"
+    ],
+    "tags": [
+      "美妆",
+      "教程",
+      "化妆",
+      "新手"
+    ],
+    "topics": [
+      "#美妆教程"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 5200,
+    "commentCount": 480,
+    "shareCount": 350,
+    "collectCount": 1600,
+    "viewCount": 45000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-30T11:00:00Z"
+  },
+  {
+    "id": "note_053",
+    "title": "穿搭分享 | 小个子女生的显高穿搭技巧",
+    "content": "小个子女生不用担心，掌握这些穿搭技巧，轻松显高10cm！高腰裤、短款上衣、竖条纹元素都是显高利器。",
+    "type": "IMAGE",
+    "authorId": "user_002",
+    "coverImage": "image/穿搭.jpg",
+    "images": [
+      "image/穿搭.jpg"
+    ],
+    "tags": [
+      "穿搭",
+      "分享",
+      "显高",
+      "时尚"
+    ],
+    "topics": [
+      "#穿搭分享"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 4100,
+    "commentCount": 380,
+    "shareCount": 260,
+    "collectCount": 1050,
+    "viewCount": 32000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-30T12:00:00Z"
+  },
+  {
+    "id": "note_054",
+    "title": "减肥食谱 | 一周健康减脂餐，好吃不胖还营养！",
+    "content": "减肥不等于节食！分享我的一周减脂餐食谱，营养均衡又美味，坚持吃一个月轻松瘦10斤。包含早中晚三餐详细做法。",
+    "type": "IMAGE",
+    "authorId": "user_007",
+    "coverImage": "image/美食.jpg",
+    "images": [
+      "image/美食.jpg"
+    ],
+    "tags": [
+      "减肥",
+      "食谱",
+      "健康",
+      "减脂"
+    ],
+    "topics": [
+      "#减肥食谱"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 6800,
+    "commentCount": 620,
+    "shareCount": 450,
+    "collectCount": 2100,
+    "viewCount": 58000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-30T13:00:00Z"
+  },
+  {
+    "id": "note_055",
+    "title": "秋季穿搭 | 温柔又显气质的秋日穿搭指南",
+    "content": "秋天是最适合穿搭的季节！针织衫、风衣、长靴，这些单品组合起来温柔又有气质。分享我的秋季穿搭心得。",
+    "type": "IMAGE",
+    "authorId": "user_001",
+    "coverImage": "image/穿搭.jpg",
+    "images": [
+      "image/穿搭.jpg"
+    ],
+    "tags": [
+      "秋季",
+      "穿搭",
+      "时尚",
+      "气质"
+    ],
+    "topics": [
+      "#秋季穿搭"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 5500,
+    "commentCount": 490,
+    "shareCount": 380,
+    "collectCount": 1700,
+    "viewCount": 48000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-30T14:00:00Z"
+  },
+  {
+    "id": "note_056",
+    "title": "护肤品种草 | 这些平价护肤品真的好用到哭！",
+    "content": "不是所有好用的护肤品都很贵！今天给大家种草几款平价又好用的护肤品，学生党也能轻松入手。",
+    "type": "IMAGE",
+    "authorId": "user_005",
+    "coverImage": "image/护肤.jpg",
+    "images": [
+      "image/护肤.jpg"
+    ],
+    "tags": [
+      "护肤品",
+      "种草",
+      "平价",
+      "推荐"
+    ],
+    "topics": [
+      "#护肤品种草"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 7200,
+    "commentCount": 680,
+    "shareCount": 520,
+    "collectCount": 2400,
+    "viewCount": 62000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-30T15:00:00Z"
+  },
+  {
+    "id": "note_057",
+    "title": "运动健身 | 新手健身房训练计划，从零开始练出好身材",
+    "content": "健身新手不知道从哪里开始？这份详细的健身房训练计划帮你快速入门，包含热身、力量训练、有氧运动等完整流程。",
+    "type": "IMAGE",
+    "authorId": "user_003",
+    "coverImage": "image/运动.jpg",
+    "images": [
+      "image/运动.jpg"
+    ],
+    "tags": [
+      "运动",
+      "健身",
+      "训练",
+      "新手"
+    ],
+    "topics": [
+      "#运动健身"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 4600,
+    "commentCount": 420,
+    "shareCount": 310,
+    "collectCount": 1300,
+    "viewCount": 38000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-30T16:00:00Z"
+  },
+  {
+    "id": "note_058",
+    "title": "美食制作 | 零失败的家常菜做法，新手也能轻松搞定",
+    "content": "想学做饭但不知道从哪里开始？这些家常菜做法简单易学，零失败率，新手小白也能做出美味佳肴。",
+    "type": "VIDEO",
+    "authorId": "user_006",
+    "coverImage": "image/美食.jpg",
+    "images": [
+      "image/美食.jpg"
+    ],
+    "tags": [
+      "美食",
+      "制作",
+      "家常菜",
+      "教程"
+    ],
+    "topics": [
+      "#美食制作"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 5800,
+    "commentCount": 530,
+    "shareCount": 410,
+    "collectCount": 1900,
+    "viewCount": 52000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-30T17:00:00Z"
+  },
+  {
+    "id": "note_059",
+    "title": "数码测评 | 2025年最值得买的手机推荐，性价比之王！",
+    "content": "今年有哪些值得入手的手机？从旗舰机到千元机，全方位测评对比，帮你找到最适合自己的那一款。",
+    "type": "VIDEO",
+    "authorId": "user_009",
+    "coverImage": "image/数码.jpg",
+    "images": [
+      "image/数码.jpg"
+    ],
+    "tags": [
+      "数码",
+      "测评",
+      "手机",
+      "推荐"
+    ],
+    "topics": [
+      "#数码测评"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 6300,
+    "commentCount": 580,
+    "shareCount": 440,
+    "collectCount": 2000,
+    "viewCount": 55000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-30T18:00:00Z"
+  },
+  {
+    "id": "note_060",
+    "title": "减肥瘦身 | 30天瘦身挑战，跟着练就能瘦！",
+    "content": "不用去健身房，在家就能练！30天瘦身挑战计划，每天只需20分钟，坚持一个月轻松瘦下来。",
+    "type": "VIDEO",
+    "authorId": "user_007",
+    "coverImage": "image/运动.jpg",
+    "images": [
+      "image/运动.jpg"
+    ],
+    "tags": [
+      "减肥",
+      "瘦身",
+      "运动",
+      "挑战"
+    ],
+    "topics": [
+      "#减肥瘦身"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 8900,
+    "commentCount": 820,
+    "shareCount": 650,
+    "collectCount": 3200,
+    "viewCount": 78000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-11-30T19:00:00Z"
+  },
+  {
+    "id": "note_061",
+    "title": "秋冬穿搭 | 温暖又时髦的秋冬穿搭指南来啦！",
+    "content": "秋冬穿搭不仅要保暖，更要时髦！分享我的秋冬穿搭秘籍，大衣、毛衣、围巾的完美组合，让你在寒冷的季节也能美美哒。",
+    "type": "IMAGE",
+    "authorId": "user_001",
+    "coverImage": "image/穿搭.jpg",
+    "images": [
+      "image/穿搭.jpg"
+    ],
+    "tags": [
+      "秋冬穿搭",
+      "时尚",
+      "保暖",
+      "搭配"
+    ],
+    "topics": [
+      "#秋冬穿搭"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 6200,
+    "commentCount": 550,
+    "shareCount": 420,
+    "collectCount": 1850,
+    "viewCount": 52000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-12-01T10:00:00Z"
+  },
+  {
+    "id": "note_062",
+    "title": "穿搭灵感 | 秋冬穿搭必备单品清单，照着买不出错！",
+    "content": "秋冬穿搭季节到了，这些必备单品你都有了吗？羊绒大衣、高领毛衣、过膝靴，秋冬穿搭的黄金组合，让你轻松穿出高级感。",
+    "type": "IMAGE",
+    "authorId": "user_002",
+    "coverImage": "image/穿搭.jpg",
+    "images": [
+      "image/穿搭.jpg"
+    ],
+    "tags": [
+      "穿搭",
+      "秋冬",
+      "单品",
+      "时尚"
+    ],
+    "topics": [
+      "#穿搭灵感"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 5800,
+    "commentCount": 510,
+    "shareCount": 390,
+    "collectCount": 1720,
+    "viewCount": 48000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-12-01T11:00:00Z"
+  },
+  {
+    "id": "note_063",
+    "title": "秋冬穿搭 | 小个子女生的秋冬穿搭技巧大公开！",
+    "content": "小个子女生的秋冬穿搭也能很出彩！短款羽绒服、高腰裤、厚底鞋，这些秋冬穿搭单品让你显高又保暖，轻松驾驭秋冬时尚。",
+    "type": "IMAGE",
+    "authorId": "user_003",
+    "coverImage": "image/穿搭.jpg",
+    "images": [
+      "image/穿搭.jpg"
+    ],
+    "tags": [
+      "秋冬穿搭",
+      "小个子",
+      "显高",
+      "技巧"
+    ],
+    "topics": [
+      "#秋冬穿搭"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 7100,
+    "commentCount": 640,
+    "shareCount": 480,
+    "collectCount": 2150,
+    "viewCount": 58000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-12-01T12:00:00Z"
+  },
+  {
+    "id": "note_064",
+    "title": "时尚博主 | 2025秋冬穿搭流行趋势抢先看！",
+    "content": "2025年秋冬穿搭有哪些流行趋势？复古风、叠穿法、oversized风格，这些秋冬穿搭元素你都get了吗？跟着时尚博主学秋冬穿搭不出错！",
+    "type": "VIDEO",
+    "authorId": "user_004",
+    "coverImage": "image/穿搭.jpg",
+    "images": [
+      "image/穿搭.jpg"
+    ],
+    "tags": [
+      "时尚",
+      "秋冬穿搭",
+      "流行",
+      "趋势"
+    ],
+    "topics": [
+      "#时尚博主"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 8500,
+    "commentCount": 760,
+    "shareCount": 580,
+    "collectCount": 2650,
+    "viewCount": 72000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-12-01T13:00:00Z"
+  },
+  {
+    "id": "note_065",
+    "title": "秋冬穿搭 | 通勤族的秋冬穿搭日常，优雅又得体！",
+    "content": "上班族的秋冬穿搭既要保暖又要职业，分享我的秋冬穿搭通勤look，西装外套、针织衫、阔腿裤的组合，让你在办公室也能美美的。",
+    "type": "IMAGE",
+    "authorId": "user_005",
+    "coverImage": "image/穿搭.jpg",
+    "images": [
+      "image/穿搭.jpg"
+    ],
+    "tags": [
+      "秋冬穿搭",
+      "通勤",
+      "职场",
+      "优雅"
+    ],
+    "topics": [
+      "#秋冬穿搭"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 5400,
+    "commentCount": 480,
+    "shareCount": 360,
+    "collectCount": 1580,
+    "viewCount": 45000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-12-01T14:00:00Z"
+  },
+  {
+    "id": "note_066",
+    "title": "学生党秋冬穿搭 | 平价又好看的秋冬穿搭分享！",
+    "content": "学生党的秋冬穿搭也可以很时髦！不需要大牌，平价单品也能搭出秋冬穿搭的高级感，卫衣、牛仔裤、运动鞋的组合青春又活力。",
+    "type": "IMAGE",
+    "authorId": "user_006",
+    "coverImage": "image/穿搭.jpg",
+    "images": [
+      "image/穿搭.jpg"
+    ],
+    "tags": [
+      "学生党",
+      "秋冬穿搭",
+      "平价",
+      "时尚"
+    ],
+    "topics": [
+      "#学生党穿搭"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 4900,
+    "commentCount": 440,
+    "shareCount": 330,
+    "collectCount": 1450,
+    "viewCount": 42000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-12-01T15:00:00Z"
+  },
+  {
+    "id": "note_067",
+    "title": "秋冬穿搭 | 微胖女生的秋冬穿搭显瘦秘籍！",
+    "content": "微胖女生的秋冬穿搭重点在于显瘦！A字版型大衣、深色系搭配、竖条纹元素，这些秋冬穿搭技巧让你视觉上瘦10斤，自信穿出门。",
+    "type": "IMAGE",
+    "authorId": "user_007",
+    "coverImage": "image/穿搭.jpg",
+    "images": [
+      "image/穿搭.jpg"
+    ],
+    "tags": [
+      "秋冬穿搭",
+      "微胖",
+      "显瘦",
+      "技巧"
+    ],
+    "topics": [
+      "#秋冬穿搭"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 6700,
+    "commentCount": 610,
+    "shareCount": 470,
+    "collectCount": 2050,
+    "viewCount": 56000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-12-01T16:00:00Z"
+  },
+  {
+    "id": "note_068",
+    "title": "男生秋冬穿搭 | 直男也能穿出时尚感的秋冬穿搭！",
+    "content": "男生的秋冬穿搭其实很简单！工装外套、卫衣、工装裤的组合就很有型，掌握这些秋冬穿搭要点，直男也能变型男，女生都夸好看。",
+    "type": "IMAGE",
+    "authorId": "user_008",
+    "coverImage": "image/穿搭.jpg",
+    "images": [
+      "image/穿搭.jpg"
+    ],
+    "tags": [
+      "男生",
+      "秋冬穿搭",
+      "时尚",
+      "型男"
+    ],
+    "topics": [
+      "#男生穿搭"
+    ],
+    "visibility": "PUBLIC",
+    "likeCount": 5300,
+    "commentCount": 470,
+    "shareCount": 350,
+    "collectCount": 1550,
+    "viewCount": 44000,
+    "isLiked": false,
+    "isCollected": false,
+    "createdAt": "2025-12-01T17:00:00Z"
+  }
+]

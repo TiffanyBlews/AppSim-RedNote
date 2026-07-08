@@ -1,0 +1,23 @@
+[
+  {
+    "dislikedAt": "2026-01-20T09:03:16Z",
+    "id": "dislike_1768899796039",
+    "noteId": "note_006",
+    "reason": "NOT_INTERESTED",
+    "userId": "user_current"
+  },
+  {
+    "dislikedAt": "2026-01-20T09:03:33Z",
+    "id": "dislike_1768899813214",
+    "noteId": "note_006",
+    "reason": "NOT_INTERESTED",
+    "userId": "user_current"
+  },
+  {
+    "dislikedAt": "2026-01-20T09:03:33Z",
+    "id": "dislike_1768899813679",
+    "noteId": "note_006",
+    "reason": "NOT_INTERESTED",
+    "userId": "user_current"
+  }
+]

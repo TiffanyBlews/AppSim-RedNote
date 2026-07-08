@@ -1,0 +1,57 @@
+[
+  {
+    "id": "share_1768900231502",
+    "note": {
+      "allowComment": true,
+      "allowShare": true,
+      "author": {
+        "avatar": "image/scenery1.jpg",
+        "bio": "美妆博主，分享日常护肤心得",
+        "createdAt": "2023-01-15T08:30:00Z",
+        "followerCount": 12580,
+        "followingCount": 256,
+        "id": "user_001",
+        "isFollowed": false,
+        "isVerified": true,
+        "level": 5,
+        "nickname": "小红薯美妆达人",
+        "noteCount": 89,
+        "username": "cly_beauty"
+      },
+      "collectCount": 350,
+      "commentCount": 130,
+      "content": "春季是展现时尚的好时节，如何穿搭才能既保暖又时尚呢？层次搭配是关键！",
+      "coverImage": "image/穿搭.jpg",
+      "createdAt": "2025-11-20T10:00:00Z",
+      "id": "note_001",
+      "images": [
+        "image/穿搭.jpg",
+        "image/scenery1.jpg",
+        "image/scenery2.jpg"
+      ],
+      "isCollected": false,
+      "isLiked": false,
+      "likeCount": 1580,
+      "relatedProducts": [],
+      "shareCount": 70,
+      "status": "PUBLISHED",
+      "tags": [
+        "穿搭",
+        "时尚",
+        "春季"
+      ],
+      "title": "潮流穿搭 | 抓住时尚的尾巴，春季搭配秘籍大公开！",
+      "topics": [
+        "#潮流穿搭"
+      ],
+      "type": "VIDEO",
+      "updatedAt": "2026-01-20T09:02:19Z",
+      "viewCount": 11580,
+      "visibility": "PUBLIC"
+    },
+    "noteId": "note_001",
+    "platform": "SYSTEM_SHARE",
+    "sharedAt": "2026-01-20T09:10:31Z",
+    "userId": "user_current"
+  }
+]
