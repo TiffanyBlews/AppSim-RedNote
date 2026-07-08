@@ -2,6 +2,7 @@ package com.example.rednote_sim.presentation.market
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
@@ -10,6 +11,8 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -19,18 +22,21 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.graphics.BitmapFactory
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.geometry.Offset
 import com.example.rednote_sim.data.model.Product
 import com.example.rednote_sim.presentation.market.MarketPresenter
 import com.example.rednote_sim.common.utils.JsonDataLoader
@@ -85,30 +91,40 @@ fun MarketScreen(
             .fillMaxSize()
             .background(Color.White)
     ) {
-        // Search Bar
-        SearchBar(
-            searchText = searchText,
-            onSearchTextChange = { 
-                searchText = it
-                presenter.searchProducts(it)
-            },
-            onCartClicked = onCartClicked
-        )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    brush = Brush.verticalGradient(
+                        colors = listOf(
+                            Color(0xFFFFD9E2),
+                            Color(0xFFFFF3F5),
+                            Color.White
+                        )
+                    )
+                )
+        ) {
+            SearchBar(
+                searchText = searchText,
+                onSearchTextChange = {
+                    searchText = it
+                    presenter.searchProducts(it)
+                },
+                onCartClicked = onCartClicked
+            )
 
-        // Category Tabs
-        CategoryTabs(
-            selectedCategory = selectedCategory,
-            onCategorySelected = { category ->
-                selectedCategory = category
-                presenter.onCategorySelected(category)
-                onNavigateToBlank(category)
-            }
-        )
+            CategoryTabs(
+                selectedCategory = selectedCategory,
+                onCategorySelected = { category ->
+                    selectedCategory = category
+                    presenter.onCategorySelected(category)
+                    onNavigateToBlank(category)
+                }
+            )
+        }
 
-        // Market Icons Grid
         MarketIconsGrid(onIconClicked = onNavigateToBlank)
 
-        // Products Grid
         if (isLoading) {
             Box(
                 modifier = Modifier.fillMaxSize(),
@@ -148,61 +164,86 @@ private fun SearchBar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp),
+            .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        OutlinedTextField(
-            value = searchText,
-            onValueChange = onSearchTextChange,
-            placeholder = { 
-                Text(
-                    "无预购吉他",
-                    color = Color.Gray,
-                    fontSize = 14.sp
-                ) 
-            },
-            leadingIcon = {
-                Icon(
-                    imageVector = Icons.Default.Search,
-                    contentDescription = "Search",
-                    tint = Color.Gray,
-                    modifier = Modifier.size(20.dp)
-                )
-            },
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = Color.Gray,
-                unfocusedBorderColor = Color.Gray,
-                focusedTextColor = Color.Black,
-                unfocusedTextColor = Color.Black,
-                cursorColor = Color.Black
-            ),
-            shape = RoundedCornerShape(20.dp),
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(
-                onSearch = { keyboardController?.hide() }
-            ),
+        Row(
             modifier = Modifier
                 .weight(1f)
-                .height(48.dp)
-        )
-        
-        Spacer(modifier = Modifier.width(16.dp))
-        
-        Text(
-            text = "搜索",
-            color = Color.Black,
-            fontSize = 16.sp,
-            modifier = Modifier.clickable { keyboardController?.hide() }
-        )
-        
-        Spacer(modifier = Modifier.width(16.dp))
-        
-        IconButton(onClick = onCartClicked) {
+                .height(62.dp)
+                .shadow(18.dp, RoundedCornerShape(28.dp), clip = false)
+                .clip(RoundedCornerShape(28.dp))
+                .background(Color.White)
+                .padding(start = 18.dp, end = 18.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            BasicTextField(
+                value = searchText,
+                onValueChange = onSearchTextChange,
+                singleLine = true,
+                textStyle = LocalTextStyle.current.copy(
+                    color = Color(0xFF444444),
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Medium
+                ),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(
+                    onSearch = { keyboardController?.hide() }
+                ),
+                modifier = Modifier.weight(1f),
+                decorationBox = { innerTextField ->
+                    if (searchText.isEmpty()) {
+                        Text(
+                            text = "严成弦拼豆",
+                            color = Color(0xFF9A9A9A),
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                    innerTextField()
+                }
+            )
+
+            Icon(
+                imageVector = Icons.Default.Search,
+                contentDescription = "Search",
+                tint = Color(0xFF3B3B3B),
+                modifier = Modifier.size(26.dp)
+            )
+
+            VerticalDivider(
+                modifier = Modifier
+                    .height(34.dp)
+                    .padding(horizontal = 14.dp),
+                thickness = 1.dp,
+                color = Color(0xFFE6E6E6)
+            )
+
+            Text(
+                text = "搜索",
+                color = Color(0xFF262626),
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.clickable { keyboardController?.hide() }
+            )
+        }
+
+        Spacer(modifier = Modifier.width(10.dp))
+
+        Box(
+            modifier = Modifier
+                .size(48.dp)
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.94f))
+                .border(1.dp, Color(0xFFF1D9DF), CircleShape)
+                .clickable { onCartClicked() },
+            contentAlignment = Alignment.Center
+        ) {
             Icon(
                 imageVector = Icons.Default.ShoppingCart,
                 contentDescription = "Cart",
-                tint = Color.Black,
-                modifier = Modifier.size(24.dp)
+                tint = Color(0xFF252525),
+                modifier = Modifier.size(22.dp)
             )
         }
     }
@@ -213,12 +254,12 @@ private fun CategoryTabs(
     selectedCategory: String,
     onCategorySelected: (String) -> Unit
 ) {
-    val categories = listOf("推荐", "1年1度", "运动", "穿搭", "美护", "家居", "生活")
-    
+    val categories = listOf("推荐", "球迷市集", "穿搭", "运动", "食饮", "生鲜", "潮玩", "家居")
+
     LazyRow(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(24.dp)
     ) {
         items(categories) { category ->
@@ -243,17 +284,18 @@ private fun CategoryTab(
     ) {
         Text(
             text = text,
-            color = if (isSelected) Color.Red else Color.Black,
-            fontSize = 16.sp,
-            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+            color = if (isSelected) Color(0xFFE01F3D) else Color(0xFF2B2B2B),
+            fontSize = 17.sp,
+            fontWeight = if (isSelected) FontWeight.Black else FontWeight.Medium
         )
         if (isSelected) {
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(5.dp))
             Box(
                 modifier = Modifier
-                    .width(20.dp)
-                    .height(2.dp)
-                    .background(Color.Red)
+                    .width(28.dp)
+                    .height(3.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(Color(0xFFE01F3D))
             )
         }
     }
@@ -263,31 +305,36 @@ private fun CategoryTab(
 private fun MarketIconsGrid(onIconClicked: (String) -> Unit = {}) {
     val iconItems = listOf(
         listOf(
-            MarketIconItem("市集直播", "📹", Color(0xFFE91E63)),
-            MarketIconItem("买手臻选", "🛍️", Color(0xFF2196F3)),
-            MarketIconItem("新品首发", "🎉", Color(0xFFFF9800)),
-            MarketIconItem("超级满减", "💰", Color(0xFF4CAF50)),
-            MarketIconItem("宠粉清单", "❤️", Color(0xFFE91E63))
+            MarketIconItem("直播广场", "🌹", Color(0xFFE52340)),
+            MarketIconItem("星光夜市", "🔮", Color(0xFF4667FF)),
+            MarketIconItem("超级合拍", "👏", Color(0xFFE01F3D)),
+            MarketIconItem("好货市场", "📦", Color(0xFF8A552A)),
+            MarketIconItem("宠粉清单", "❤️", Color(0xFFFF5A63))
         ),
         listOf(
-            MarketIconItem("我的订单", "📋", Color(0xFF9C27B0)),
-            MarketIconItem("购物车", "🛒", Color(0xFFFF9800)),
-            MarketIconItem("优惠券", "🎫", Color(0xFFFF5722)),
-            MarketIconItem("客服消息", "💬", Color(0xFF00BCD4)),
-            MarketIconItem("商品足迹", "👣", Color(0xFF795548))
+            MarketIconItem("我的订单", "🧾", Color(0xFFFF4B81)),
+            MarketIconItem("购物车", "🛒", Color(0xFFFFB82F)),
+            MarketIconItem("优惠券", "🎟️", Color(0xFFFF9444)),
+            MarketIconItem("客服消息", "💬", Color(0xFF32CFBE)),
+            MarketIconItem("商品足迹", "🕘", Color(0xFFFF4DB8))
         )
     )
     
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .padding(top = 4.dp, bottom = 8.dp)
     ) {
+        HorizontalDivider(
+            thickness = 1.dp,
+            color = Color(0xFFF1F1F1)
+        )
+
         iconItems.forEach { row ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 8.dp),
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
                 row.forEach { item ->
@@ -300,28 +347,39 @@ private fun MarketIconsGrid(onIconClicked: (String) -> Unit = {}) {
 
 @Composable
 private fun MarketIconCard(item: MarketIconItem, onClick: () -> Unit = {}) {
+    val style = marketIconStyle(item)
+
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .clickable { onClick() }
-            .padding(8.dp)
+            .width(68.dp)
     ) {
         Box(
             modifier = Modifier
-                .size(48.dp)
-                .background(item.color, RoundedCornerShape(12.dp)),
+                .size(58.dp)
+                .clip(style.shape)
+                .background(brush = Brush.linearGradient(style.gradientColors))
+                .then(
+                    if (style.hasRing) {
+                        Modifier.border(2.dp, Color(0xFFE92A48), CircleShape)
+                    } else {
+                        Modifier
+                    }
+                ),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = item.emoji,
-                fontSize = 24.sp
+                fontSize = style.emojiSize
             )
         }
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = item.title,
-            color = Color.Black,
+            color = Color(0xFF2D2D2D),
             fontSize = 11.sp,
+            fontWeight = FontWeight.Medium,
             maxLines = 1
         )
     }
@@ -369,7 +427,6 @@ private fun ProductCard(
         Column(
             modifier = Modifier.fillMaxSize()
         ) {
-            // Product Image
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -413,14 +470,12 @@ private fun ProductCard(
                     }
                 }
             }
-            
-            // Product Info
+
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(8.dp)
             ) {
-                // Product Name
                 Text(
                     text = product.name,
                     color = Color.Black,
@@ -430,16 +485,14 @@ private fun ProductCard(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
-                
+
                 Spacer(modifier = Modifier.height(4.dp))
-                
-                // Price and Sales
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    // Price
                     Column {
                         Text(
                             text = "¥${product.price}",
@@ -456,8 +509,7 @@ private fun ProductCard(
                             )
                         }
                     }
-                    
-                    // Sales
+
                     Text(
                         text = "${formatSalesCount(product.salesCount)}已售",
                         color = Color.Gray,
@@ -502,5 +554,65 @@ private fun formatSalesCount(count: Int): String {
         count >= 10000 -> "${count / 10000}万"
         count >= 1000 -> "${count / 1000}k"
         else -> count.toString()
+    }
+}
+
+private data class MarketIconVisualStyle(
+    val gradientColors: List<Color>,
+    val shape: androidx.compose.ui.graphics.Shape,
+    val hasRing: Boolean = false,
+    val emojiSize: androidx.compose.ui.unit.TextUnit = 28.sp
+)
+
+private fun marketIconStyle(item: MarketIconItem): MarketIconVisualStyle {
+    return when (item.title) {
+        "直播广场" -> MarketIconVisualStyle(
+            gradientColors = listOf(Color(0xFFFFFCF3), Color(0xFFFFF2DF)),
+            shape = CircleShape,
+            hasRing = true,
+            emojiSize = 28.sp
+        )
+        "星光夜市" -> MarketIconVisualStyle(
+            gradientColors = listOf(Color(0xFF9ED3FF), Color(0xFF4667FF)),
+            shape = CircleShape,
+            emojiSize = 29.sp
+        )
+        "超级合拍" -> MarketIconVisualStyle(
+            gradientColors = listOf(Color(0xFFFFD5E5), Color(0xFFFFF0F6)),
+            shape = CircleShape,
+            emojiSize = 27.sp
+        )
+        "好货市场" -> MarketIconVisualStyle(
+            gradientColors = listOf(Color(0xFFFFE1BF), Color(0xFFF8B971)),
+            shape = RoundedCornerShape(16.dp)
+        )
+        "宠粉清单" -> MarketIconVisualStyle(
+            gradientColors = listOf(Color(0xFFFFEFE6), Color(0xFFFFF8F4)),
+            shape = RoundedCornerShape(16.dp)
+        )
+        "我的订单" -> MarketIconVisualStyle(
+            gradientColors = listOf(Color(0xFFFF83B0), Color(0xFFFF4B81)),
+            shape = RoundedCornerShape(18.dp)
+        )
+        "购物车" -> MarketIconVisualStyle(
+            gradientColors = listOf(Color(0xFFFFD96C), Color(0xFFFFB82F)),
+            shape = CircleShape
+        )
+        "优惠券" -> MarketIconVisualStyle(
+            gradientColors = listOf(Color(0xFFFFC470), Color(0xFFFF9444)),
+            shape = RoundedCornerShape(18.dp)
+        )
+        "客服消息" -> MarketIconVisualStyle(
+            gradientColors = listOf(Color(0xFF74E6D5), Color(0xFF32CFBE)),
+            shape = CircleShape
+        )
+        "商品足迹" -> MarketIconVisualStyle(
+            gradientColors = listOf(Color(0xFFFF94D9), Color(0xFFFF4DB8)),
+            shape = CircleShape
+        )
+        else -> MarketIconVisualStyle(
+            gradientColors = listOf(item.color.copy(alpha = 0.75f), item.color),
+            shape = RoundedCornerShape(16.dp)
+        )
     }
 }

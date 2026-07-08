@@ -29,11 +29,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.graphics.BitmapFactory
+import androidx.compose.foundation.Canvas
 import com.example.rednote_sim.data.model.Note
 import com.example.rednote_sim.data.model.SourceType
 import com.example.rednote_sim.presentation.home.HomePresenter
 import com.example.rednote_sim.common.utils.JsonDataLoader
 import com.example.rednote_sim.presentation.notedetail.NoteDetailScreen
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import kotlin.math.absoluteValue
 
 @Composable
@@ -169,51 +174,132 @@ private fun TopNavigationBar(
     onTabSelected: (HomeTabType) -> Unit,
     onSearchClicked: () -> Unit = {}
 ) {
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+            .background(Color.White)
     ) {
-        // Menu Icon
-        Icon(
-            imageVector = Icons.Default.Menu,
-            contentDescription = "Menu",
-            tint = Color.Black,
-            modifier = Modifier.size(24.dp)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            BubbleToolbarIcon(
+                modifier = Modifier.size(24.dp),
+                tint = Color(0xFF111111)
+            )
+
+            Box(
+                modifier = Modifier.weight(1f),
+                contentAlignment = Alignment.Center
+            ) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(34.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    TabItem(
+                        text = "关注",
+                        isSelected = selectedTab == HomeTabType.FOLLOWING,
+                        onClick = { onTabSelected(HomeTabType.FOLLOWING) }
+                    )
+                    TabItem(
+                        text = "发现",
+                        isSelected = selectedTab == HomeTabType.DISCOVER,
+                        onClick = { onTabSelected(HomeTabType.DISCOVER) }
+                    )
+                    TabItem(
+                        text = "同城",
+                        isSelected = selectedTab == HomeTabType.LOCAL,
+                        onClick = { onTabSelected(HomeTabType.LOCAL) }
+                    )
+                }
+            }
+
+            Box(
+                modifier = Modifier
+                    .size(24.dp)
+                    .clickable { onSearchClicked() },
+                contentAlignment = Alignment.Center
+            ) {
+                SearchToolbarIcon(
+                    modifier = Modifier.size(24.dp),
+                    tint = Color(0xFF111111)
+                )
+            }
+        }
+
+        HorizontalDivider(
+            thickness = 1.dp,
+            color = Color(0xFFECECEC)
+        )
+    }
+}
+
+@Composable
+private fun BubbleToolbarIcon(
+    modifier: Modifier = Modifier,
+    tint: Color = Color.Black
+) {
+    Canvas(modifier = modifier) {
+        val strokeWidth = size.minDimension * 0.09f
+        val bubbleWidth = size.width * 0.8f
+        val bubbleHeight = size.height * 0.62f
+        val bubbleLeft = size.width * 0.1f
+        val bubbleTop = size.height * 0.14f
+
+        drawRoundRect(
+            color = tint,
+            topLeft = Offset(bubbleLeft, bubbleTop),
+            size = Size(bubbleWidth, bubbleHeight),
+            cornerRadius = androidx.compose.ui.geometry.CornerRadius(
+                x = size.minDimension * 0.18f,
+                y = size.minDimension * 0.18f
+            ),
+            style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
         )
 
-        // Tab Row
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(32.dp)
-        ) {
-            TabItem(
-                text = "关注",
-                isSelected = selectedTab == HomeTabType.FOLLOWING,
-                onClick = { onTabSelected(HomeTabType.FOLLOWING) }
-            )
-            TabItem(
-                text = "发现",
-                isSelected = selectedTab == HomeTabType.DISCOVER,
-                onClick = { onTabSelected(HomeTabType.DISCOVER) }
-            )
-            TabItem(
-                text = "同城",
-                isSelected = selectedTab == HomeTabType.LOCAL,
-                onClick = { onTabSelected(HomeTabType.LOCAL) }
-            )
-        }
+        drawLine(
+            color = tint,
+            start = Offset(size.width * 0.3f, size.height * 0.66f),
+            end = Offset(size.width * 0.22f, size.height * 0.86f),
+            strokeWidth = strokeWidth,
+            cap = StrokeCap.Round
+        )
+        drawLine(
+            color = tint,
+            start = Offset(size.width * 0.3f, size.height * 0.66f),
+            end = Offset(size.width * 0.43f, size.height * 0.73f),
+            strokeWidth = strokeWidth,
+            cap = StrokeCap.Round
+        )
+    }
+}
 
-        // Search Icon
-        IconButton(onClick = onSearchClicked) {
-            Icon(
-                imageVector = Icons.Default.Search,
-                contentDescription = "Search",
-                tint = Color.Black,
-                modifier = Modifier.size(24.dp)
-            )
-        }
+@Composable
+private fun SearchToolbarIcon(
+    modifier: Modifier = Modifier,
+    tint: Color = Color.Black
+) {
+    Canvas(modifier = modifier) {
+        val strokeWidth = size.minDimension * 0.1f
+        val radius = size.minDimension * 0.28f
+        val center = Offset(size.width * 0.46f, size.height * 0.44f)
+
+        drawCircle(
+            color = tint,
+            radius = radius,
+            center = center,
+            style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
+        )
+
+        drawLine(
+            color = tint,
+            start = Offset(size.width * 0.64f, size.height * 0.62f),
+            end = Offset(size.width * 0.86f, size.height * 0.84f),
+            strokeWidth = strokeWidth,
+            cap = StrokeCap.Round
+        )
     }
 }
 
@@ -229,19 +315,18 @@ private fun TabItem(
     ) {
         Text(
             text = text,
-            color = if (isSelected) Color.Black else Color.Gray,
-            fontSize = 16.sp,
-            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+            color = if (isSelected) Color.Black else Color(0xFF9B9B9B),
+            fontSize = 17.sp,
+            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
         )
-        if (isSelected) {
-            Spacer(modifier = Modifier.height(4.dp))
-            Box(
-                modifier = Modifier
-                    .width(20.dp)
-                    .height(2.dp)
-                    .background(Color.Red)
-            )
-        }
+        Spacer(modifier = Modifier.height(6.dp))
+        Box(
+            modifier = Modifier
+                .width(28.dp)
+                .height(3.dp)
+                .clip(RoundedCornerShape(50))
+                .background(if (isSelected) Color(0xFFFF2E4D) else Color.Transparent)
+        )
     }
 }
 
@@ -251,20 +336,32 @@ private fun CategoryFilterRow(
     onCategorySelected: (String) -> Unit
 ) {
     val categories = listOf("推荐", "视频", "直播", "短剧", "穿搭", "美食", "学习", "旅行", "科普", "家居", "职场", "漫画", "彩妆", "摄影")
-    
-    LazyRow(
+
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+            .padding(start = 16.dp, end = 12.dp, top = 6.dp, bottom = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        items(categories) { category ->
-            CategoryChip(
-                text = category,
-                isSelected = category == selectedCategory,
-                onClick = { onCategorySelected(category) }
-            )
+        LazyRow(
+            modifier = Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(24.dp)
+        ) {
+            items(categories) { category ->
+                CategoryChip(
+                    text = category,
+                    isSelected = category == selectedCategory,
+                    onClick = { onCategorySelected(category) }
+                )
+            }
         }
+
+        Icon(
+            imageVector = Icons.Default.KeyboardArrowDown,
+            contentDescription = "More Categories",
+            tint = Color(0xFFA6A6A6),
+            modifier = Modifier.size(24.dp)
+        )
     }
 }
 
@@ -276,12 +373,12 @@ private fun CategoryChip(
 ) {
     Text(
         text = text,
-        color = if (isSelected) Color.Black else Color.Gray,
-        fontSize = 14.sp,
+        color = if (isSelected) Color.Black else Color(0xFF9B9B9B),
+        fontSize = 16.sp,
         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
         modifier = Modifier
             .clickable { onClick() }
-            .padding(horizontal = 8.dp, vertical = 4.dp)
+            .padding(vertical = 2.dp)
     )
 }
 
@@ -300,7 +397,7 @@ private fun NotesGrid(
             .padding(horizontal = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
-        contentPadding = PaddingValues(bottom = 16.dp)
+        contentPadding = PaddingValues(top = 4.dp, bottom = 6.dp)
     ) {
         items(notes.size) { index ->
             val note = notes[index]
@@ -324,7 +421,7 @@ private fun NoteCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(280.dp)
+            .height(312.dp)
             .clickable { onClick() },
         colors = CardDefaults.cardColors(containerColor = Color(0xFFF5F5F5)),
         shape = RoundedCornerShape(12.dp)
@@ -336,7 +433,7 @@ private fun NoteCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(180.dp)
+                    .height(210.dp)
                     .clip(RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp))
             ) {
                 val context = LocalContext.current

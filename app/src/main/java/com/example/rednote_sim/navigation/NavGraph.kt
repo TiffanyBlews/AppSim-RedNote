@@ -1,8 +1,8 @@
 package com.example.rednote_sim.navigation
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -12,8 +12,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.rednote_sim.presentation.me.MeScreen
@@ -332,85 +332,110 @@ private fun BottomNavigationBar(
     selectedTab: Int,
     onTabSelected: (Int) -> Unit
 ) {
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .background(Color.White)
-            .padding(vertical = 8.dp, horizontal = 16.dp),
-        horizontalArrangement = Arrangement.SpaceAround,
-        verticalAlignment = Alignment.CenterVertically
     ) {
-        BottomNavItem(
-            icon = Icons.Default.Home,
-            label = "首页",
-            isSelected = selectedTab == 0,
-            onClick = { onTabSelected(0) }
+        HorizontalDivider(
+            thickness = 1.dp,
+            color = Color(0xFFF1F1F1)
         )
-        BottomNavItem(
-            icon = Icons.Default.ShoppingCart,
-            label = "市集",
-            isSelected = selectedTab == 1,
-            onClick = { onTabSelected(1) }
-        )
-        
-        // Special Post button with + icon
-        Box(
+
+        Row(
             modifier = Modifier
-                .size(48.dp)
-                .background(Color.Red, RoundedCornerShape(12.dp))
-                .clip(RoundedCornerShape(12.dp)),
-            contentAlignment = Alignment.Center
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(start = 10.dp, end = 10.dp, top = 14.dp, bottom = 0.dp),
+            horizontalArrangement = Arrangement.SpaceAround,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = { onTabSelected(2) }) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = "Post",
-                    tint = Color.White,
-                    modifier = Modifier.size(24.dp)
+            BottomNavItem(
+                label = "首页",
+                isSelected = selectedTab == 0,
+                onClick = { onTabSelected(0) }
+            )
+            BottomNavItem(
+                label = "市集",
+                isSelected = selectedTab == 1,
+                onClick = { onTabSelected(1) }
+            )
+
+            Box(
+                modifier = Modifier
+                    .width(58.dp)
+                    .height(42.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(Color(0xFFE01F3D))
+                    .clickable { onTabSelected(2) },
+                contentAlignment = Alignment.Center
+            ) {
+                PlusButtonIcon(
+                    modifier = Modifier.size(20.dp),
+                    tint = Color.White
                 )
             }
+
+            BottomNavItem(
+                label = "消息",
+                isSelected = selectedTab == 3,
+                onClick = { onTabSelected(3) }
+            )
+            BottomNavItem(
+                label = "我",
+                isSelected = selectedTab == 4,
+                onClick = { onTabSelected(4) }
+            )
         }
-        
-        BottomNavItem(
-            icon = Icons.Default.Email,
-            label = "消息",
-            isSelected = selectedTab == 3,
-            onClick = { onTabSelected(3) }
+    }
+}
+
+@Composable
+private fun PlusButtonIcon(
+    modifier: Modifier = Modifier,
+    tint: Color = Color.White
+) {
+    androidx.compose.foundation.Canvas(modifier = modifier) {
+        val strokeWidth = size.minDimension * 0.12f
+        val centerX = size.width / 2f
+        val centerY = size.height / 2f
+        val armLength = size.minDimension * 0.34f
+
+        drawLine(
+            color = tint,
+            start = androidx.compose.ui.geometry.Offset(centerX - armLength, centerY),
+            end = androidx.compose.ui.geometry.Offset(centerX + armLength, centerY),
+            strokeWidth = strokeWidth,
+            cap = androidx.compose.ui.graphics.StrokeCap.Round
         )
-        BottomNavItem(
-            icon = Icons.Default.Person,
-            label = "我",
-            isSelected = selectedTab == 4,
-            onClick = { onTabSelected(4) }
+        drawLine(
+            color = tint,
+            start = androidx.compose.ui.geometry.Offset(centerX, centerY - armLength),
+            end = androidx.compose.ui.geometry.Offset(centerX, centerY + armLength),
+            strokeWidth = strokeWidth,
+            cap = androidx.compose.ui.graphics.StrokeCap.Round
         )
     }
 }
 
 @Composable
 private fun BottomNavItem(
-    icon: ImageVector,
     label: String,
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
+    Box(
         modifier = Modifier
-            .padding(4.dp)
+            .width(58.dp)
+            .clickable { onClick() }
+            .padding(top = 11.dp, bottom = 0.dp),
+        contentAlignment = Alignment.Center
     ) {
-        IconButton(onClick = onClick) {
-            Icon(
-                imageVector = icon,
-                contentDescription = label,
-                tint = if (isSelected) Color.Black else Color.Gray,
-                modifier = Modifier.size(24.dp)
-            )
-        }
         Text(
             text = label,
-            color = if (isSelected) Color.Black else Color.Gray,
-            fontSize = 10.sp,
-            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+            color = if (isSelected) Color.Black else Color(0xFF9B9B9B),
+            fontSize = 16.sp,
+            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold
         )
     }
 }

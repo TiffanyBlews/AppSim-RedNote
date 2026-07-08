@@ -2,6 +2,7 @@ package com.example.rednote_sim.presentation.messages
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -15,6 +16,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -144,34 +147,51 @@ private fun TopHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
+            .padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Spacer(modifier = Modifier.width(48.dp))
-        
-        Text(
-            text = "消息",
-            color = Color.Black,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold
-        )
-        
+        Spacer(modifier = Modifier.width(78.dp))
+
+        Box(
+            modifier = Modifier.weight(1f),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "消息",
+                color = Color(0xFF222222),
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
         Row {
-            IconButton(onClick = onSearchClicked) {
+            IconButton(
+                onClick = onSearchClicked,
+                modifier = Modifier.size(40.dp)
+            ) {
                 Icon(
                     imageVector = Icons.Default.Search,
                     contentDescription = "Search",
-                    tint = Color.Black,
-                    modifier = Modifier.size(24.dp)
+                    tint = Color(0xFF222222),
+                    modifier = Modifier.size(28.dp)
                 )
             }
-            IconButton(onClick = onAddClicked) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = "Add",
-                    tint = Color.Black,
-                    modifier = Modifier.size(24.dp)
+
+            Spacer(modifier = Modifier.width(6.dp))
+
+            Box(
+                modifier = Modifier
+                    .size(32.dp)
+                    .clip(CircleShape)
+                    .border(1.2.dp, Color(0xFF2B2B2B), CircleShape)
+                    .clickable { onAddClicked() },
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "+",
+                    color = Color(0xFF222222),
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Normal
                 )
             }
         }
@@ -187,25 +207,34 @@ private fun FunctionIconsRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 32.dp, vertical = 16.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly
+            .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 14.dp),
+        horizontalArrangement = Arrangement.SpaceBetween
     ) {
         FunctionIcon(
             title = "赞和收藏",
-            emoji = "❤️",
-            backgroundColor = Color(0xFF8B4513)
+            icon = Icons.Default.Favorite,
+            backgroundBrush = Brush.linearGradient(
+                listOf(Color(0xFFFFF0F2), Color(0xFFFFE6EA))
+            ),
+            iconTint = Color(0xFFFF5561)
         ) { onLikesAndCollectsClicked() }
 
         FunctionIcon(
             title = "新增关注",
-            emoji = "👤",
-            backgroundColor = Color(0xFF4682B4)
+            icon = Icons.Default.Person,
+            backgroundBrush = Brush.linearGradient(
+                listOf(Color(0xFFE8F1FF), Color(0xFFDCE8FF))
+            ),
+            iconTint = Color(0xFF4A8DFF)
         ) { onNewFollowersClicked() }
 
         FunctionIcon(
             title = "评论和@",
-            emoji = "💬",
-            backgroundColor = Color(0xFF2E8B57)
+            icon = Icons.Default.Email,
+            backgroundBrush = Brush.linearGradient(
+                listOf(Color(0xFFE8FAF4), Color(0xFFDDF7EC))
+            ),
+            iconTint = Color(0xFF31D38D)
         ) { onCommentAtClicked() }
     }
 }
@@ -213,30 +242,38 @@ private fun FunctionIconsRow(
 @Composable
 private fun FunctionIcon(
     title: String,
-    emoji: String,
-    backgroundColor: Color,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    backgroundBrush: Brush,
+    iconTint: Color,
     onClick: () -> Unit
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.clickable { onClick() }
+        modifier = Modifier
+            .width(88.dp)
+            .clickable { onClick() }
     ) {
         Box(
             modifier = Modifier
-                .size(56.dp)
-                .background(backgroundColor, RoundedCornerShape(16.dp)),
+                .size(62.dp)
+                .shadow(12.dp, RoundedCornerShape(24.dp), clip = false)
+                .clip(RoundedCornerShape(24.dp))
+                .background(backgroundBrush),
             contentAlignment = Alignment.Center
         ) {
-            Text(
-                text = emoji,
-                fontSize = 24.sp
+            Icon(
+                imageVector = icon,
+                contentDescription = title,
+                tint = iconTint,
+                modifier = Modifier.size(28.dp)
             )
         }
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(12.dp))
         Text(
             text = title,
-            color = Color.Black,
-            fontSize = 12.sp
+            color = Color(0xFF202020),
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold
         )
     }
 }
@@ -253,7 +290,6 @@ private fun ConversationCard(
             .padding(vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Avatar
         Box(
             modifier = Modifier
                 .size(48.dp)
@@ -261,14 +297,12 @@ private fun ConversationCard(
                 .background(getAvatarColor(conversation.id))
         ) {
             if (conversation.isGroup) {
-                // Group avatar with multiple faces
                 Text(
                     text = "👥",
                     fontSize = 24.sp,
                     modifier = Modifier.align(Alignment.Center)
                 )
             } else {
-                // Individual avatar
                 Text(
                     text = getAvatarEmoji(conversation.id),
                     fontSize = 24.sp,
@@ -276,10 +310,9 @@ private fun ConversationCard(
                 )
             }
         }
-        
+
         Spacer(modifier = Modifier.width(12.dp))
-        
-        // Content
+
         Column(
             modifier = Modifier.weight(1f)
         ) {
@@ -301,7 +334,7 @@ private fun ConversationCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                
+
                 Row(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -310,7 +343,7 @@ private fun ConversationCard(
                         color = Color.Gray,
                         fontSize = 12.sp
                     )
-                    
+
                     if (conversation.unreadCount > 0) {
                         Spacer(modifier = Modifier.width(8.dp))
                         Box(
@@ -321,9 +354,9 @@ private fun ConversationCard(
                     }
                 }
             }
-            
+
             Spacer(modifier = Modifier.height(4.dp))
-            
+
             Text(
                 text = conversation.lastMessage.content.ifEmpty { "[图片]" },
                 color = Color.Gray,
