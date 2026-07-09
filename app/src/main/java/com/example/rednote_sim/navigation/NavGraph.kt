@@ -332,21 +332,14 @@ private fun BottomNavigationBar(
     selectedTab: Int,
     onTabSelected: (Int) -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(Color.White)
+    Box(
+        modifier = Modifier.fillMaxWidth()
     ) {
-        HorizontalDivider(
-            thickness = 1.dp,
-            color = Color(0xFFF1F1F1)
-        )
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(start = 10.dp, end = 10.dp, top = 14.dp, bottom = 0.dp),
+                .padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 0.dp),
             horizontalArrangement = Arrangement.SpaceAround,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -363,10 +356,10 @@ private fun BottomNavigationBar(
 
             Box(
                 modifier = Modifier
-                    .width(58.dp)
-                    .height(42.dp)
+                    .width(50.dp)
+                    .height(38.dp)
                     .clip(RoundedCornerShape(14.dp))
-                    .background(Color(0xFFE01F3D))
+                    .background(Color(0xFFF51838))
                     .clickable { onTabSelected(2) },
                 contentAlignment = Alignment.Center
             ) {

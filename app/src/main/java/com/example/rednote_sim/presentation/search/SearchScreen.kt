@@ -232,6 +232,7 @@ private fun SearchBar(
         OutlinedTextField(
             value = searchText,
             onValueChange = onSearchTextChange,
+            singleLine = true,
             placeholder = { 
                 Text(
                     "搜索笔记、用户",
@@ -276,7 +277,7 @@ private fun SearchBar(
             ),
             modifier = Modifier
                 .weight(1f)
-                .height(48.dp)
+                .heightIn(min = 48.dp)
         )
         
         Spacer(modifier = Modifier.width(8.dp))

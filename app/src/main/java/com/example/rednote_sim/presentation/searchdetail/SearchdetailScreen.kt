@@ -216,6 +216,7 @@ private fun SearchDetailBar(
         OutlinedTextField(
             value = searchText,
             onValueChange = onSearchTextChange,
+            singleLine = true,
             placeholder = { 
                 Text(
                     "秋冬穿搭",
@@ -260,7 +261,7 @@ private fun SearchDetailBar(
             ),
             modifier = Modifier
                 .weight(1f)
-                .height(48.dp)
+                .heightIn(min = 48.dp)
         )
         
         Spacer(modifier = Modifier.width(8.dp))

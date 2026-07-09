@@ -5,10 +5,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
@@ -91,55 +89,70 @@ fun MarketScreen(
             .fillMaxSize()
             .background(Color.White)
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(
-                    brush = Brush.verticalGradient(
-                        colors = listOf(
-                            Color(0xFFFFD9E2),
-                            Color(0xFFFFF3F5),
-                            Color.White
-                        )
-                    )
-                )
-        ) {
-            SearchBar(
-                searchText = searchText,
-                onSearchTextChange = {
-                    searchText = it
-                    presenter.searchProducts(it)
-                },
-                onCartClicked = onCartClicked
-            )
-
-            CategoryTabs(
-                selectedCategory = selectedCategory,
-                onCategorySelected = { category ->
-                    selectedCategory = category
-                    presenter.onCategorySelected(category)
-                    onNavigateToBlank(category)
-                }
-            )
-        }
-
-        MarketIconsGrid(onIconClicked = onNavigateToBlank)
-
         if (isLoading) {
             Box(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.weight(1f),
                 contentAlignment = Alignment.Center
             ) {
                 CircularProgressIndicator(color = Color.Red)
             }
         } else {
-            ProductsGrid(
-                products = products,
-                onProductClicked = { productId ->
-                    presenter.onProductClicked(productId)
-                    onNavigateToBlank("商品详情")
+            LazyColumn(
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(bottom = 16.dp)
+            ) {
+                item {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(
+                                brush = Brush.verticalGradient(
+                                    colors = listOf(
+                                        Color(0xFFFFD9E2),
+                                        Color(0xFFFFF3F5),
+                                        Color.White
+                                    )
+                                )
+                            )
+                    ) {
+                        SearchBar(
+                            searchText = searchText,
+                            onSearchTextChange = {
+                                searchText = it
+                                presenter.searchProducts(it)
+                            },
+                            onCartClicked = onCartClicked
+                        )
+
+                        CategoryTabs(
+                            selectedCategory = selectedCategory,
+                            onCategorySelected = { category ->
+                                selectedCategory = category
+                                presenter.onCategorySelected(category)
+                                onNavigateToBlank(category)
+                            }
+                        )
+                    }
                 }
-            )
+
+                item {
+                    MarketIconsGrid(onIconClicked = onNavigateToBlank)
+                }
+
+                item {
+                    Spacer(modifier = Modifier.height(4.dp))
+                }
+
+                items(products.chunked(2)) { rowProducts ->
+                    ProductRow(
+                        products = rowProducts,
+                        onProductClicked = { productId ->
+                            presenter.onProductClicked(productId)
+                            onNavigateToBlank("商品详情")
+                        }
+                    )
+                }
+            }
         }
 
         errorMessage?.let { message ->
@@ -194,7 +207,7 @@ private fun SearchBar(
                 decorationBox = { innerTextField ->
                     if (searchText.isEmpty()) {
                         Text(
-                            text = "严成弦拼豆",
+                            text = "拼豆图纸",
                             color = Color(0xFF9A9A9A),
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Medium
@@ -386,39 +399,40 @@ private fun MarketIconCard(item: MarketIconItem, onClick: () -> Unit = {}) {
 }
 
 @Composable
-private fun ProductsGrid(
+private fun ProductRow(
     products: List<Product>,
     onProductClicked: (String) -> Unit
 ) {
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(2),
+    Row(
         modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        contentPadding = PaddingValues(bottom = 16.dp)
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        items(products.size) { index ->
-            val product = products[index]
+        products.forEachIndexed { index, product ->
             ProductCard(
+                modifier = Modifier.weight(1f),
                 product = product,
                 index = index,
                 onClick = { onProductClicked(product.id) }
             )
+        }
+
+        if (products.size == 1) {
+            Spacer(modifier = Modifier.weight(1f))
         }
     }
 }
 
 @Composable
 private fun ProductCard(
+    modifier: Modifier = Modifier,
     product: Product,
     index: Int,
     onClick: () -> Unit
 ) {
     Card(
-        modifier = Modifier
-            .fillMaxWidth()
+        modifier = modifier
             .height(240.dp)
             .clickable { onClick() },
         colors = CardDefaults.cardColors(containerColor = Color(0xFFF5F5F5)),

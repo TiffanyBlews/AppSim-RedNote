@@ -2,10 +2,11 @@ package com.example.rednote_sim.presentation.cart
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -94,23 +95,27 @@ fun CartScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(Color(0xFFF5F5F5))
     ) {
-        // Top Bar
-        TopBar(
-            onBackClicked = onBackClicked,
-            onSearchClicked = { presenter.onSearchClicked() },
-            onManageClicked = { presenter.onManageClicked() }
-        )
-        
-        // Category Tabs
-        CategoryTabs(
-            selectedCategory = selectedCategory,
-            onCategorySelected = { category ->
-                selectedCategory = category
-                presenter.onCategorySelected(category)
-            }
-        )
+        Column(
+            modifier = Modifier.background(Color.White)
+        ) {
+            // Top Bar
+            TopBar(
+                onBackClicked = onBackClicked,
+                onSearchClicked = { presenter.onSearchClicked() },
+                onManageClicked = { presenter.onManageClicked() }
+            )
+
+            // Category Tabs
+            CategoryTabs(
+                selectedCategory = selectedCategory,
+                onCategorySelected = { category ->
+                    selectedCategory = category
+                    presenter.onCategorySelected(category)
+                }
+            )
+        }
         
         if (isLoading) {
             Box(
@@ -123,38 +128,29 @@ fun CartScreen(
             // Cart Items List
             LazyColumn(
                 modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+                contentPadding = PaddingValues(vertical = 12.dp)
             ) {
                 // Group items by store (using product category as store)
                 val groupedItems = cartItems.groupBy { it.product.category }
                 
                 groupedItems.forEach { (store, storeItems) ->
                     item {
-                        StoreHeader(storeName = store)
-                        Spacer(modifier = Modifier.height(8.dp))
-                    }
-                    
-                    items(storeItems) { item ->
-                        CartItemCard(
-                            item = item,
-                            onSelectedChanged = { isSelected ->
-                                presenter.onItemSelected(item.id, isSelected)
+                        StoreSection(
+                            storeName = store,
+                            storeItems = storeItems,
+                            onItemSelected = { itemId, isSelected ->
+                                presenter.onItemSelected(itemId, isSelected)
                             },
-                            onQuantityChanged = { newQuantity ->
-                                presenter.onQuantityChanged(item.id, newQuantity)
+                            onQuantityChanged = { itemId, newQuantity ->
+                                presenter.onQuantityChanged(itemId, newQuantity)
                             },
-                            onSpecsChanged = { specs ->
-                                presenter.onSpecsChanged(item.id, specs)
+                            onSpecsChanged = { itemId, specs ->
+                                presenter.onSpecsChanged(itemId, specs)
                             },
-                            onRemoveClicked = {
-                                presenter.onRemoveItem(item.id)
+                            onRemoveClicked = { itemId ->
+                                presenter.onRemoveItem(itemId)
                             }
                         )
-                        Spacer(modifier = Modifier.height(12.dp))
-                    }
-                    
-                    item {
-                        Spacer(modifier = Modifier.height(8.dp))
                     }
                 }
             }
@@ -188,7 +184,7 @@ private fun TopBar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp),
+            .padding(start = 8.dp, end = 16.dp, top = 16.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onBackClicked) {
@@ -199,30 +195,37 @@ private fun TopBar(
             )
         }
         
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(4.dp))
         
         // Title Tabs
-        Row {
-            Text(
-                text = "购物车",
-                color = Color.Black,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold
-            )
-            Box(
-                modifier = Modifier
-                    .width(30.dp)
-                    .height(2.dp)
-                    .background(Color.Red)
-                    .align(Alignment.Bottom)
-            )
-            
-            Spacer(modifier = Modifier.width(32.dp))
-            
+        Row(
+            verticalAlignment = Alignment.Top,
+            horizontalArrangement = Arrangement.spacedBy(34.dp)
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = "购物车",
+                    color = Color.Black,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Box(
+                    modifier = Modifier
+                        .width(34.dp)
+                        .height(4.dp)
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(Color(0xFFFF2442))
+                )
+            }
+
             Text(
                 text = "心愿单",
                 color = Color.Gray,
-                fontSize = 18.sp
+                fontSize = 18.sp,
+                modifier = Modifier.padding(top = 1.dp)
             )
         }
         
@@ -255,7 +258,7 @@ private fun CategoryTabs(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(24.dp)
     ) {
         categories.forEach { category ->
@@ -271,34 +274,96 @@ private fun CategoryTabs(
 }
 
 @Composable
+private fun StoreSection(
+    storeName: String,
+    storeItems: List<CartItem>,
+    onItemSelected: (String, Boolean) -> Unit,
+    onQuantityChanged: (String, Int) -> Unit,
+    onSpecsChanged: (String, Map<String, String>) -> Unit,
+    onRemoveClicked: (String) -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color.White)
+            .padding(horizontal = 16.dp, vertical = 18.dp)
+    ) {
+        StoreHeader(storeName = storeName)
+        Spacer(modifier = Modifier.height(14.dp))
+
+        storeItems.forEachIndexed { index, item ->
+            CartItemCard(
+                item = item,
+                onSelectedChanged = { isSelected ->
+                    onItemSelected(item.id, isSelected)
+                },
+                onQuantityChanged = { newQuantity ->
+                    onQuantityChanged(item.id, newQuantity)
+                },
+                onSpecsChanged = { specs ->
+                    onSpecsChanged(item.id, specs)
+                },
+                onRemoveClicked = {
+                    onRemoveClicked(item.id)
+                }
+            )
+
+            if (index != storeItems.lastIndex) {
+                Spacer(modifier = Modifier.height(16.dp))
+                HorizontalDivider(
+                    color = Color(0xFFF0F0F0),
+                    thickness = 1.dp
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+        }
+    }
+
+    Spacer(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(12.dp)
+            .background(Color(0xFFF5F5F5))
+    )
+}
+
+@Composable
 private fun StoreHeader(storeName: String) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            imageVector = Icons.Default.ShoppingCart,
-            contentDescription = "Store",
-            tint = Color.Red,
-            modifier = Modifier.size(20.dp)
-        )
+        Box(
+            modifier = Modifier
+                .size(28.dp)
+                .clip(CircleShape)
+                .background(Color(0xFFFFF1F3)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Default.ShoppingCart,
+                contentDescription = "Store",
+                tint = Color(0xFFFF2442),
+                modifier = Modifier.size(16.dp)
+            )
+        }
         
-        Spacer(modifier = Modifier.width(8.dp))
-        
+        Spacer(modifier = Modifier.width(10.dp))
+
         Text(
             text = "$storeName 旗舰店",
             color = Color.Black,
             fontSize = 16.sp,
-            fontWeight = FontWeight.Medium
+            fontWeight = FontWeight.SemiBold
         )
-        
-        Spacer(modifier = Modifier.width(8.dp))
         
         Icon(
             imageVector = Icons.Default.KeyboardArrowRight,
             contentDescription = "Arrow",
-            tint = Color.Gray,
-            modifier = Modifier.size(16.dp)
+            tint = Color(0xFF8C8C8C),
+            modifier = Modifier
+                .padding(start = 4.dp)
+                .size(18.dp)
         )
     }
 }
@@ -316,24 +381,20 @@ private fun CartItemCard(
         verticalAlignment = Alignment.Top
     ) {
         // Selection Checkbox
-        Checkbox(
+        CircularSelectionToggle(
             checked = item.isSelected,
-            onCheckedChange = onSelectedChanged,
-            colors = CheckboxDefaults.colors(
-                checkedColor = Color.Red,
-                uncheckedColor = Color.Gray
-            )
+            onCheckedChange = onSelectedChanged
         )
         
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(12.dp))
         
         // Product Image
         ProductImage(
             imageName = item.product.images.firstOrNull() ?: item.product.thumbnailImage,
-            modifier = Modifier.size(80.dp)
+            modifier = Modifier.size(102.dp)
         )
         
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(14.dp))
         
         // Product Info
         Column(
@@ -358,7 +419,8 @@ private fun CartItemCard(
                 Text(
                     text = item.product.name,
                     color = Color.Black,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Medium,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
@@ -459,7 +521,7 @@ private fun ProductImage(
 
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(Color.Gray.copy(alpha = 0.1f)),
         contentAlignment = Alignment.Center
     ) {
@@ -488,17 +550,21 @@ private fun SpecsSelector(
     val specsText = selectedSpecs.entries.joinToString(" ") { "${it.value}" }
     
     Row(
+        modifier = Modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(Color(0xFFF5F5F5))
+            .padding(horizontal = 10.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             text = specsText.ifEmpty { "选择规格" },
-            color = Color.Gray,
+            color = Color(0xFF666666),
             fontSize = 12.sp
         )
         Icon(
             imageVector = Icons.Default.KeyboardArrowDown,
             contentDescription = "Dropdown",
-            tint = Color.Gray,
+            tint = Color(0xFF999999),
             modifier = Modifier.size(16.dp)
         )
     }
@@ -510,6 +576,10 @@ private fun QuantitySelector(
     onQuantityChanged: (Int) -> Unit
 ) {
     Row(
+        modifier = Modifier
+            .clip(RoundedCornerShape(999.dp))
+            .background(Color(0xFFF8F8F8))
+            .padding(horizontal = 4.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(
@@ -555,7 +625,7 @@ private fun BottomCheckoutBar(
         modifier = Modifier
             .fillMaxWidth()
             .background(Color.White)
-            .padding(16.dp),
+            .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         // Select All
@@ -563,14 +633,11 @@ private fun BottomCheckoutBar(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.clickable { onSelectAllChanged(!isSelectAll) }
         ) {
-            Checkbox(
+            CircularSelectionToggle(
                 checked = isSelectAll,
-                onCheckedChange = onSelectAllChanged,
-                colors = CheckboxDefaults.colors(
-                    checkedColor = Color.Red,
-                    uncheckedColor = Color.Gray
-                )
+                onCheckedChange = onSelectAllChanged
             )
+            Spacer(modifier = Modifier.width(10.dp))
             Text(
                 text = "全选",
                 color = Color.Black,
@@ -610,13 +677,42 @@ private fun BottomCheckoutBar(
                 containerColor = Color.Red,
                 disabledContainerColor = Color.Gray
             ),
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(999.dp),
             enabled = selectedCount > 0
         ) {
             Text(
                 text = "结算",
                 color = Color.White,
                 fontSize = 14.sp
+            )
+        }
+    }
+}
+
+@Composable
+private fun CircularSelectionToggle(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .size(28.dp)
+            .clip(CircleShape)
+            .border(
+                width = 1.5.dp,
+                color = if (checked) Color(0xFFFF2442) else Color(0xFFD4D4D4),
+                shape = CircleShape
+            )
+            .background(if (checked) Color(0xFFFF2442) else Color.White)
+            .clickable { onCheckedChange(!checked) },
+        contentAlignment = Alignment.Center
+    ) {
+        if (checked) {
+            Icon(
+                imageVector = Icons.Default.Check,
+                contentDescription = "Checked",
+                tint = Color.White,
+                modifier = Modifier.size(16.dp)
             )
         }
     }

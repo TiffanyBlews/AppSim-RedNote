@@ -117,7 +117,7 @@ fun CommentAtScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(Color(0xFFF5F5F5))
     ) {
         // Top Bar
         TopBar(onBackClicked = onBackClicked)
@@ -132,24 +132,35 @@ fun CommentAtScreen(
         } else {
             LazyColumn(
                 modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                contentPadding = PaddingValues(top = 6.dp, bottom = 16.dp)
             ) {
-                items(commentNotifications) { notification ->
-                    CommentNotificationItem(
-                        notification = notification,
-                        replyText = replyTexts[notification.comment.id] ?: "",
-                        onReplyTextChanged = { text ->
-                            replyTexts = replyTexts + (notification.comment.id to text)
-                        },
-                        onLikeClicked = { presenter.onCommentLikeClicked(notification.comment.id) },
-                        onReplyClicked = { presenter.onReplyClicked(notification.comment.id) },
-                        onReplySubmitted = { replyText ->
-                            if (replyText.isNotBlank()) {
-                                presenter.onReplySubmitted(notification.comment.id, replyText)
+                items(commentNotifications.size) { index ->
+                    val notification = commentNotifications[index]
+                    Column {
+                        CommentNotificationItem(
+                            notification = notification,
+                            replyText = replyTexts[notification.comment.id] ?: "",
+                            onReplyTextChanged = { text ->
+                                replyTexts = replyTexts + (notification.comment.id to text)
+                            },
+                            onLikeClicked = { presenter.onCommentLikeClicked(notification.comment.id) },
+                            onReplyClicked = { presenter.onReplyClicked(notification.comment.id) },
+                            onReplySubmitted = { replyText ->
+                                if (replyText.isNotBlank()) {
+                                    presenter.onReplySubmitted(notification.comment.id, replyText)
+                                }
                             }
+                        )
+
+                        if (index != commentNotifications.lastIndex) {
+                            Spacer(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(10.dp)
+                                    .background(Color(0xFFF5F5F5))
+                            )
                         }
-                    )
+                    }
                 }
                 
                 // Add "THE END" footer if there are notifications
@@ -196,7 +207,8 @@ private fun TopBar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp),
+            .background(Color.White)
+            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(
@@ -236,6 +248,7 @@ private fun CommentNotificationItem(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .background(Color.White)
             .padding(16.dp)
     ) {
         Row(
