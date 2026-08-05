@@ -122,11 +122,11 @@ class BloggerDetailPresenter(
     }
 
     override fun onGroupChatClicked() {
-        // Handle group chat action
+        view?.navigateToBlank("群聊")
     }
 
     override fun onEvaluateClicked() {
-        // Handle evaluation action
+        view?.navigateToBlank("评价")
     }
 
     override fun onNoteClicked(noteId: String) {

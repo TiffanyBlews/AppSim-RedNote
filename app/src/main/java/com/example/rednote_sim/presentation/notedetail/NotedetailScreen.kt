@@ -46,7 +46,8 @@ fun NoteDetailScreen(
     noteId: String,
     onBackClicked: () -> Unit,
     sourceType: SourceType = SourceType.DIRECT,
-    onAuthorClicked: (String) -> Unit = {}
+    onAuthorClicked: (String) -> Unit = {},
+    onNavigateToBlank: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val dataLoader = remember { JsonDataLoader(context) }
@@ -214,7 +215,8 @@ fun NoteDetailScreen(
                                 topics = noteData.topics,
                                 tags = noteData.tags,
                                 createdAt = noteData.createdAt,
-                                location = noteData.location?.name ?: "湖北"
+                                location = noteData.location?.name ?: "湖北",
+                                onTopicClicked = { onNavigateToBlank("话题详情") }
                             )
                         }
                         
@@ -257,7 +259,7 @@ fun NoteDetailScreen(
                             CommentItem(
                                 comment = comment,
                                 onLikeClicked = { presenter.onCommentLikeClicked(comment.id) },
-                                onReplyClicked = { /* Handle reply */ }
+                                onReplyClicked = { onNavigateToBlank("回复评论") }
                             )
                         }
                         Spacer(modifier = Modifier.height(12.dp))
@@ -522,7 +524,8 @@ private fun NoteContent(
     topics: List<String>,
     tags: List<String>,
     createdAt: Date,
-    location: String
+    location: String,
+    onTopicClicked: () -> Unit
 ) {
     Column {
         // Note Title (if different from content)
@@ -553,10 +556,10 @@ private fun NoteContent(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(topics) { topic ->
-                    TopicTag(text = topic)
+                    TopicTag(text = topic, onClick = onTopicClicked)
                 }
                 items(tags) { tag ->
-                    TopicTag(text = "#$tag")
+                    TopicTag(text = "#$tag", onClick = onTopicClicked)
                 }
             }
             Spacer(modifier = Modifier.height(12.dp))
@@ -582,12 +585,15 @@ private fun NoteContent(
 }
 
 @Composable
-private fun TopicTag(text: String) {
+private fun TopicTag(
+    text: String,
+    onClick: () -> Unit
+) {
     Text(
         text = text,
         color = Color(0xFF0066CC),
         fontSize = 14.sp,
-        modifier = Modifier.clickable { /* Handle topic click */ }
+        modifier = Modifier.clickable { onClick() }
     )
 }
 

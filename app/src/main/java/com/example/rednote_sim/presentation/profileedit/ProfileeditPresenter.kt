@@ -78,7 +78,7 @@ class ProfileEditPresenter(
     }
 
     override fun onAvatarEditClicked() {
-        // TODO: Open avatar edit dialog
+        view?.navigateToBlank("编辑头像")
     }
 
     override fun onNameEditClicked() {

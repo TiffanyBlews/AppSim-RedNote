@@ -189,7 +189,7 @@ class FollowingPresenter(
     }
 
     override fun onMoreClicked(userId: String) {
-        // Handle more actions menu
+        view?.navigateToBlank("更多操作")
     }
 
     override fun onBackClicked() {

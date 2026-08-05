@@ -39,7 +39,8 @@ import java.util.*
 fun MessageDetailScreen(
     userId: String,
     conversationId: String = "conv_user_current_$userId",
-    onBackClicked: () -> Unit
+    onBackClicked: () -> Unit,
+    onNavigateToBlank: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val dataLoader = remember { JsonDataLoader(context) }
@@ -78,6 +79,10 @@ fun MessageDetailScreen(
 
         override fun updateUserInfo(user: User) {
             chatUser = user
+        }
+
+        override fun navigateToBlank(title: String) {
+            onNavigateToBlank(title)
         }
     }
 
@@ -149,9 +154,9 @@ fun MessageDetailScreen(
                     presenter.sendTextMessage(messageInput, userId)
                 }
             },
-            onVoiceClicked = { /* TODO: Voice input */ },
-            onEmojiClicked = { /* TODO: Emoji picker */ },
-            onMoreClicked = { /* TODO: More options */ }
+            onVoiceClicked = { onNavigateToBlank("语音输入") },
+            onEmojiClicked = { onNavigateToBlank("表情面板") },
+            onMoreClicked = { onNavigateToBlank("聊天更多") }
         )
 
         if (isLoading) {

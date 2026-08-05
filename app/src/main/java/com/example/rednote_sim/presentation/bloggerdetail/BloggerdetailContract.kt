@@ -13,6 +13,7 @@ interface BloggerDetailContract {
         fun showFollowSuccess()
         fun showUnfollowSuccess()
         fun navigateToMessage(userId: String)
+        fun navigateToBlank(title: String)
     }
 
     interface Presenter {

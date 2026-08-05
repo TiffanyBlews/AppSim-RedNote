@@ -13,6 +13,7 @@ interface SettingsContract {
         fun showLoading(isLoading: Boolean)
         fun showError(message: String)
         fun navigateToAccountSecurity()
+        fun navigateToBlank(title: String)
     }
 
     interface Presenter {

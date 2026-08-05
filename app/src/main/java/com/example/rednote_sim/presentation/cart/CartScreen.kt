@@ -34,7 +34,8 @@ import java.util.*
 
 @Composable
 fun CartScreen(
-    onBackClicked: () -> Unit
+    onBackClicked: () -> Unit,
+    onNavigateToBlank: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val dataLoader = remember { JsonDataLoader(context) }
@@ -78,6 +79,10 @@ fun CartScreen(
 
         override fun showCheckoutSuccess() {
             // Show checkout success message
+        }
+
+        override fun navigateToBlank(title: String) {
+            onNavigateToBlank(title)
         }
     }
 

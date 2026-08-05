@@ -69,6 +69,10 @@ fun MainNavigation() {
     var fromSearchTab by remember { mutableStateOf(false) }
     var fromMessageDetail by remember { mutableStateOf(false) }
     var fromPostNext by remember { mutableStateOf(false) }
+    val openBlankScreen: (String) -> Unit = { title ->
+        blankScreenTitle = title
+        showBlankScreen = true
+    }
 
     Column(modifier = Modifier.fillMaxSize()) {
         // Content
@@ -95,7 +99,8 @@ fun MainNavigation() {
                         currentNoteId = noteId
                         fromPostNext = true
                         showNoteDetail = true
-                    }
+                    },
+                    onNavigateToBlank = openBlankScreen
                 )
             } else if (showSearchDetail) {
                 SearchDetailScreen(
@@ -109,14 +114,16 @@ fun MainNavigation() {
                     onAuthorClicked = { userId ->
                         currentBloggerId = userId
                         showBloggerDetail = true
-                    }
+                    },
+                    onNavigateToBlank = openBlankScreen
                 )
             } else if (showProfileEdit) {
                 ProfileEditScreen(
                     onBackPressed = { 
                         showProfileEdit = false
                         meTabRefreshKey++ // Trigger MeTab refresh
-                    }
+                    },
+                    onNavigateToBlank = openBlankScreen
                 )
             } else if (showCommentAt) {
                 CommentAtScreen(
@@ -130,7 +137,8 @@ fun MainNavigation() {
                     onBackClicked = { 
                         showBloggerDetail = false
                         currentBloggerId = null
-                    }
+                    },
+                    onNavigateToBlank = openBlankScreen
                 )
             } else if (showFanTab) {
                 FanScreen(
@@ -155,7 +163,8 @@ fun MainNavigation() {
                     onUserClicked = { userId ->
                         currentBloggerId = userId
                         showBloggerDetail = true
-                    }
+                    },
+                    onNavigateToBlank = openBlankScreen
                 )
             } else if (showSearch) {
                 SearchScreen(
@@ -175,22 +184,23 @@ fun MainNavigation() {
                         showSearchDetail = true
                     },
                     onNavigateToBlank = { title ->
-                        blankScreenTitle = title
-                        showBlankScreen = true
+                        openBlankScreen(title)
                     }
                 )
             } else if (showCart) {
                 CartScreen(
                     onBackClicked = { 
                         showCart = false
-                    }
+                    },
+                    onNavigateToBlank = openBlankScreen
                 )
             } else if (showAccountSecurity) {
                 AccountSecurityScreen(
                     onBackClicked = {
                         showAccountSecurity = false
                         showSettings = true
-                    }
+                    },
+                    onNavigateToBlank = openBlankScreen
                 )
             } else if (showSettings) {
                 SettingsScreen(
@@ -200,7 +210,8 @@ fun MainNavigation() {
                     onAccountSecurityClicked = {
                         showSettings = false
                         showAccountSecurity = true
-                    }
+                    },
+                    onNavigateToBlank = openBlankScreen
                 )
             } else if (showMessageDetail && currentMessageUserId != null) {
                 MessageDetailScreen(
@@ -208,7 +219,8 @@ fun MainNavigation() {
                     onBackClicked = {
                         showMessageDetail = false
                         currentMessageUserId = null
-                    }
+                    },
+                    onNavigateToBlank = openBlankScreen
                 )
             } else if (showNoteDetail && currentNoteId != null && fromSearchTab) {
                 NoteDetailScreen(
@@ -222,7 +234,8 @@ fun MainNavigation() {
                     onAuthorClicked = { userId ->
                         currentBloggerId = userId
                         showBloggerDetail = true
-                    }
+                    },
+                    onNavigateToBlank = openBlankScreen
                 )
             } else if (showNoteDetail && currentNoteId != null && fromPostNext) {
                 NoteDetailScreen(
@@ -236,7 +249,8 @@ fun MainNavigation() {
                     onAuthorClicked = { userId ->
                         currentBloggerId = userId
                         showBloggerDetail = true
-                    }
+                    },
+                    onNavigateToBlank = openBlankScreen
                 )
             } else {
                 when (selectedTab) {
@@ -250,15 +264,15 @@ fun MainNavigation() {
                         onAuthorClicked = { userId ->
                             currentBloggerId = userId
                             showBloggerDetail = true
-                        }
+                        },
+                        onNavigateToBlank = openBlankScreen
                     )
                     1 -> MarketScreen(
                         onCartClicked = {
                             showCart = true
                         },
                         onNavigateToBlank = { title ->
-                            blankScreenTitle = title
-                            showBlankScreen = true
+                            openBlankScreen(title)
                         }
                     )
                     2 -> PostScreen(
@@ -270,7 +284,8 @@ fun MainNavigation() {
                                 images = images
                             )
                             showPostNext = true
-                        }
+                        },
+                        onNavigateToBlank = openBlankScreen
                     )
                     3 -> MessagesScreen(
                         onCommentAtClicked = {
@@ -281,13 +296,12 @@ fun MainNavigation() {
                             showMessageDetail = true
                         },
                         onLikesAndCollectsClicked = {
-                            blankScreenTitle = "赞和收藏"
-                            showBlankScreen = true
+                            openBlankScreen("赞和收藏")
                         },
                         onNewFollowersClicked = {
-                            blankScreenTitle = "新增关注"
-                            showBlankScreen = true
-                        }
+                            openBlankScreen("新增关注")
+                        },
+                        onNavigateToBlank = openBlankScreen
                     )
                     4 -> MeScreen(
                         refreshKey = meTabRefreshKey,
@@ -309,7 +323,8 @@ fun MainNavigation() {
                         onAuthorClicked = { userId ->
                             currentBloggerId = userId
                             showBloggerDetail = true
-                        }
+                        },
+                        onNavigateToBlank = openBlankScreen
                     )
                 }
             }

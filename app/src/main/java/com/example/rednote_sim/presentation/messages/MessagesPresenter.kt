@@ -41,26 +41,28 @@ class MessagesPresenter(
     
     override fun onConversationClicked(conversationId: String) {
         // Extract user ID from conversation and navigate to MessageDetail
-        // For group conversations, we don't navigate to MessageDetail
-        if (!conversationId.contains("group")) {
-            val userId = when (conversationId) {
-                "conv_system" -> "user_001"
-                "conv_service" -> "user_002" 
-                "conv_activity" -> "user_003"
-                "conv_friend_001" -> "user_001"
-                "conv_friend_002" -> "user_002"
-                else -> "user_001" // default
-            }
-            view?.navigateToMessageDetail(userId)
+        if (conversationId.contains("group")) {
+            view?.navigateToBlank("群聊")
+            return
         }
+
+        val userId = when (conversationId) {
+            "conv_system" -> "user_001"
+            "conv_service" -> "user_002"
+            "conv_activity" -> "user_003"
+            "conv_friend_001" -> "user_001"
+            "conv_friend_002" -> "user_002"
+            else -> "user_001" // default
+        }
+        view?.navigateToMessageDetail(userId)
     }
     
     override fun onSearchClicked() {
-        // TODO: Open search screen
+        view?.navigateToBlank("消息搜索")
     }
     
     override fun onAddClicked() {
-        // TODO: Open add friend/create group screen
+        view?.navigateToBlank("发起聊天")
     }
     
     override fun markAsRead(conversationId: String) {

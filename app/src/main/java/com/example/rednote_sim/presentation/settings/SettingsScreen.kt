@@ -22,7 +22,8 @@ import com.example.rednote_sim.presentation.settings.SettingsPresenter
 @Composable
 fun SettingsScreen(
     onBackClicked: () -> Unit = {},
-    onAccountSecurityClicked: () -> Unit = {}
+    onAccountSecurityClicked: () -> Unit = {},
+    onNavigateToBlank: (String) -> Unit = {}
 ) {
     val presenter = remember { SettingsPresenter() }
     
@@ -45,6 +46,10 @@ fun SettingsScreen(
 
         override fun navigateToAccountSecurity() {
             onAccountSecurityClicked()
+        }
+
+        override fun navigateToBlank(title: String) {
+            onNavigateToBlank(title)
         }
     }
 

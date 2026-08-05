@@ -438,7 +438,7 @@ class MessageDetailPresenter(
     }
 
     override fun onMoreOptionsClicked() {
-        // Handle more options menu
+        view?.navigateToBlank("聊天更多")
     }
     
 }

@@ -15,6 +15,7 @@ interface AccountSecurityContract {
         fun showError(message: String)
         fun showPasswordEditDialog(currentStatus: String)
         fun showSuccess(message: String)
+        fun navigateToBlank(title: String)
     }
 
     interface Presenter {

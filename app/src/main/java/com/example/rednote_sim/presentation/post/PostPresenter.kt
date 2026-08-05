@@ -53,8 +53,7 @@ class PostPresenter(
     }
     
     override fun onLongTextClicked() {
-        // TODO: Switch to long text mode
-        view?.showSuccess("切换到长文模式")
+        view?.navigateToBlank("长文模式")
     }
     
     override fun publishNote() {

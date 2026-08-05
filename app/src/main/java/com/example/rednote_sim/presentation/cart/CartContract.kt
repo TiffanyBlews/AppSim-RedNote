@@ -13,6 +13,7 @@ interface CartContract {
         fun showItemUpdated(item: CartItem)
         fun showItemRemoved(itemId: String)
         fun showCheckoutSuccess()
+        fun navigateToBlank(title: String)
     }
 
     interface Presenter {

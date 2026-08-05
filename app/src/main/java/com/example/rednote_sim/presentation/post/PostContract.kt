@@ -11,6 +11,7 @@ interface PostContract {
         fun navigateBack()
         fun showImagePicker()
         fun navigateToPostNext(title: String, content: String, images: List<String>)
+        fun navigateToBlank(title: String)
     }
 
     interface Presenter {

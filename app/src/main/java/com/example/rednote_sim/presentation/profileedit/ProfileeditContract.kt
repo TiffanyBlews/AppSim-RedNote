@@ -9,6 +9,7 @@ interface ProfileEditContract {
         fun showError(message: String)
         fun showSuccess(message: String)
         fun navigateBack()
+        fun navigateToBlank(title: String)
     }
 
     interface Presenter {

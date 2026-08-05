@@ -169,11 +169,11 @@ class CartPresenter(
     }
 
     override fun onSearchClicked() {
-        // Handle search action
+        view?.navigateToBlank("购物车搜索")
     }
 
     override fun onManageClicked() {
-        // Handle manage action
+        view?.navigateToBlank("购物车管理")
     }
 
     override fun onCategorySelected(category: String) {

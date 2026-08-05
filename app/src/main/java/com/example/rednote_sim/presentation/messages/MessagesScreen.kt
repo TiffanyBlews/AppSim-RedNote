@@ -35,7 +35,8 @@ fun MessagesScreen(
     onCommentAtClicked: () -> Unit = {},
     onMessageClicked: (String) -> Unit = {},
     onLikesAndCollectsClicked: () -> Unit = {},
-    onNewFollowersClicked: () -> Unit = {}
+    onNewFollowersClicked: () -> Unit = {},
+    onNavigateToBlank: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val dataLoader = remember { JsonDataLoader(context) }
@@ -70,6 +71,10 @@ fun MessagesScreen(
 
         override fun navigateToMessageDetail(userId: String) {
             onMessageClicked(userId)
+        }
+
+        override fun navigateToBlank(title: String) {
+            onNavigateToBlank(title)
         }
     }
 

@@ -45,7 +45,8 @@ import kotlin.math.absoluteValue
 fun HomeScreen(
     onSearchClicked: () -> Unit = {},
     onNoteDetailStateChanged: (Boolean) -> Unit = {},
-    onAuthorClicked: (String) -> Unit = {}
+    onAuthorClicked: (String) -> Unit = {},
+    onNavigateToBlank: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val dataLoader = remember { JsonDataLoader(context) }
@@ -110,7 +111,8 @@ fun HomeScreen(
             },
             onAuthorClicked = { userId ->
                 onAuthorClicked(userId)
-            }
+            },
+            onNavigateToBlank = onNavigateToBlank
         )
     } else {
         Column(
@@ -125,7 +127,8 @@ fun HomeScreen(
                 selectedTab = tabType
                 presenter.onTabSelected(tabType)
             },
-            onSearchClicked = onSearchClicked
+            onSearchClicked = onSearchClicked,
+            onBubbleClicked = { onNavigateToBlank("消息入口") }
         )
 
         // Category Filter Row
@@ -172,7 +175,8 @@ fun HomeScreen(
 private fun TopNavigationBar(
     selectedTab: HomeTabType,
     onTabSelected: (HomeTabType) -> Unit,
-    onSearchClicked: () -> Unit = {}
+    onSearchClicked: () -> Unit = {},
+    onBubbleClicked: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -185,10 +189,17 @@ private fun TopNavigationBar(
                 .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            BubbleToolbarIcon(
-                modifier = Modifier.size(24.dp),
-                tint = Color(0xFF111111)
-            )
+            Box(
+                modifier = Modifier
+                    .size(24.dp)
+                    .clickable { onBubbleClicked() },
+                contentAlignment = Alignment.Center
+            ) {
+                BubbleToolbarIcon(
+                    modifier = Modifier.size(24.dp),
+                    tint = Color(0xFF111111)
+                )
+            }
 
             Box(
                 modifier = Modifier.weight(1f),

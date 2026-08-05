@@ -11,6 +11,7 @@ interface MessageDetailContract {
         fun showError(message: String)
         fun scrollToBottom()
         fun updateUserInfo(user: User)
+        fun navigateToBlank(title: String)
     }
 
     interface Presenter {

@@ -52,7 +52,8 @@ fun loadImageFromAssets(context: android.content.Context, imagePath: String): an
 @Composable
 fun PostScreen(
     onNavigateBack: () -> Unit = {},
-    onNavigateToPostNext: (String, String, List<String>) -> Unit = { _, _, _ -> }
+    onNavigateToPostNext: (String, String, List<String>) -> Unit = { _, _, _ -> },
+    onNavigateToBlank: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val dataLoader = remember { JsonDataLoader(context) }
@@ -102,6 +103,10 @@ fun PostScreen(
 
         override fun navigateToPostNext(title: String, content: String, images: List<String>) {
             onNavigateToPostNext(title, content, images)
+        }
+
+        override fun navigateToBlank(title: String) {
+            onNavigateToBlank(title)
         }
     }
 

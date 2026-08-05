@@ -26,7 +26,8 @@ import com.example.rednote_sim.common.utils.JsonDataLoader
 
 @Composable
 fun AccountSecurityScreen(
-    onBackClicked: () -> Unit = {}
+    onBackClicked: () -> Unit = {},
+    onNavigateToBlank: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val dataLoader = remember { JsonDataLoader(context) }
@@ -63,6 +64,10 @@ fun AccountSecurityScreen(
             successMessage = message
             errorMessage = null
             showPasswordDialog = false
+        }
+
+        override fun navigateToBlank(title: String) {
+            onNavigateToBlank(title)
         }
     }
 

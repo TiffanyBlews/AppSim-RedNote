@@ -35,7 +35,8 @@ import com.example.rednote_sim.common.utils.JsonDataLoader
 @Composable
 fun FollowingScreen(
     onBackClicked: () -> Unit = {},
-    onUserClicked: (String) -> Unit = {}
+    onUserClicked: (String) -> Unit = {},
+    onNavigateToBlank: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val dataLoader = remember { JsonDataLoader(context) }
@@ -87,6 +88,10 @@ fun FollowingScreen(
 
         override fun showTabContent(tabType: FollowingTabType, users: List<FollowingUser>) {
             followingUsers = users
+        }
+
+        override fun navigateToBlank(title: String) {
+            onNavigateToBlank(title)
         }
     }
 
@@ -161,7 +166,8 @@ fun FollowingScreen(
                             presenter.onUserClicked(userId)
                             onUserClicked(userId)
                         },
-                        onMoreClicked = { presenter.onMoreClicked(it) }
+                        onMoreClicked = { presenter.onMoreClicked(it) },
+                        onFollowClicked = { onNavigateToBlank("关注用户") }
                     )
                 }
             }
@@ -392,7 +398,8 @@ private fun FollowingUserItem(
     followingUser: FollowingUser,
     onUnfollowClicked: (String) -> Unit,
     onUserClicked: (String) -> Unit,
-    onMoreClicked: (String) -> Unit
+    onMoreClicked: (String) -> Unit,
+    onFollowClicked: () -> Unit
 ) {
     Row(
         modifier = Modifier
@@ -474,7 +481,7 @@ private fun FollowingUserItem(
                 }
             } else {
                 Button(
-                    onClick = { /* Handle follow */ },
+                    onClick = onFollowClicked,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color.Red,
                         contentColor = Color.White

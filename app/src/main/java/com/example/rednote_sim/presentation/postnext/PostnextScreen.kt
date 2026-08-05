@@ -44,7 +44,8 @@ fun loadImageFromAssets(context: android.content.Context, imagePath: String): an
 fun PostNextScreen(
     postData: PostData = PostData(),
     onBackClicked: () -> Unit = {},
-    onNavigateToNoteDetail: (String) -> Unit = {}
+    onNavigateToNoteDetail: (String) -> Unit = {},
+    onNavigateToBlank: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val dataLoader = remember { JsonDataLoader(context) }
@@ -89,6 +90,10 @@ fun PostNextScreen(
         
         override fun navigateToNoteDetail(noteId: String) {
             onNavigateToNoteDetail(noteId)
+        }
+
+        override fun navigateToBlank(title: String) {
+            onNavigateToBlank(title)
         }
     }
     
@@ -167,7 +172,8 @@ fun PostNextScreen(
                     PostSettingsSection(
                         currentPrivacy = currentPrivacy,
                         onLocationClicked = { presenter.onLocationClicked() },
-                        onPrivacyClicked = { presenter.onPrivacyClicked() }
+                        onPrivacyClicked = { presenter.onPrivacyClicked() },
+                        onAddComponentClicked = { onNavigateToBlank("添加组件") }
                     )
                 }
             }
@@ -427,7 +433,8 @@ private fun FunctionButton(
 private fun PostSettingsSection(
     currentPrivacy: PostPrivacy,
     onLocationClicked: () -> Unit,
-    onPrivacyClicked: () -> Unit
+    onPrivacyClicked: () -> Unit,
+    onAddComponentClicked: () -> Unit
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -453,7 +460,7 @@ private fun PostSettingsSection(
             icon = Icons.Default.Add,
             text = "添加组件",
             subtitle = "可添加文件",
-            onClick = { /* TODO */ },
+            onClick = onAddComponentClicked,
             showArrow = true
         )
     }

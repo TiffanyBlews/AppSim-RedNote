@@ -13,6 +13,7 @@ interface FollowingContract {
         fun updateSearchResults(users: List<FollowingUser>)
         fun updateFollowingCount(count: Int)
         fun showTabContent(tabType: FollowingTabType, users: List<FollowingUser>)
+        fun navigateToBlank(title: String)
     }
 
     interface Presenter {

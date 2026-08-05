@@ -43,7 +43,8 @@ fun SearchDetailScreen(
     initialQuery: String = "",
     onBackClicked: () -> Unit = {},
     onNoteClicked: (String) -> Unit = {},
-    onAuthorClicked: (String) -> Unit = {}
+    onAuthorClicked: (String) -> Unit = {},
+    onNavigateToBlank: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val dataLoader = remember { JsonDataLoader(context) }
@@ -111,7 +112,8 @@ fun SearchDetailScreen(
             },
             onAuthorClicked = { userId ->
                 onAuthorClicked(userId)
-            }
+            },
+            onNavigateToBlank = onNavigateToBlank
         )
     } else {
         Column(

@@ -71,7 +71,7 @@ class PostNextPresenter(
     }
     
     override fun onLocationClicked() {
-        // TODO: Implement location selection
+        view?.navigateToBlank("标记地点")
     }
     
     override fun onPrivacyClicked() {
@@ -85,19 +85,19 @@ class PostNextPresenter(
     }
     
     override fun onAddImageClicked() {
-        // TODO: Implement image selection
+        view?.navigateToBlank("添加图片")
     }
     
     override fun onImageRemoved(imageIndex: Int) {
-        // TODO: Implement image removal
+        view?.navigateToBlank("删除图片")
     }
     
     override fun onMentionUserClicked() {
-        // TODO: Implement user mention
+        view?.navigateToBlank("提及用户")
     }
     
     override fun onVoteClicked() {
-        // TODO: Implement vote creation
+        view?.navigateToBlank("投票")
     }
     
     override fun onBackClicked() {
@@ -105,25 +105,15 @@ class PostNextPresenter(
     }
     
     override fun onPreviewClicked() {
-        // TODO: Implement preview
+        view?.navigateToBlank("预览")
     }
     
     override fun onSettingsClicked() {
-        // TODO: Implement settings
+        view?.navigateToBlank("发布设置")
     }
     
     override fun onSaveDraftClicked() {
-        presenterScope.launch {
-            try {
-                view?.showLoading(true)
-                // TODO: Save draft logic
-                view?.showSuccess("草稿已保存")
-            } catch (e: Exception) {
-                view?.showError("保存草稿失败: ${e.message}")
-            } finally {
-                view?.showLoading(false)
-            }
-        }
+        view?.navigateToBlank("保存草稿")
     }
     
     override fun onPublishClicked() {

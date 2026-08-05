@@ -31,6 +31,7 @@ interface PostNextContract {
         fun hidePrivacySelector()
         fun updatePrivacy(privacy: PostPrivacy)
         fun navigateToNoteDetail(noteId: String)
+        fun navigateToBlank(title: String)
     }
 
     interface Presenter {

@@ -24,7 +24,8 @@ import com.example.rednote_sim.common.utils.JsonDataLoader
 
 @Composable
 fun ProfileEditScreen(
-    onBackPressed: () -> Unit = {}
+    onBackPressed: () -> Unit = {},
+    onNavigateToBlank: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val dataLoader = remember { JsonDataLoader(context) }
@@ -71,6 +72,10 @@ fun ProfileEditScreen(
         
         override fun navigateBack() {
             onBackPressed()
+        }
+
+        override fun navigateToBlank(title: String) {
+            onNavigateToBlank(title)
         }
     }
     

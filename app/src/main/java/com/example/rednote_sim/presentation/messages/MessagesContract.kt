@@ -19,6 +19,7 @@ interface MessagesContract {
         fun showError(message: String)
         fun updateUnreadCount(conversationId: String, count: Int)
         fun navigateToMessageDetail(userId: String)
+        fun navigateToBlank(title: String)
     }
 
     interface Presenter {

@@ -105,7 +105,7 @@ class AccountSecurityPresenter(
                 view?.showPasswordEditDialog(item.status ?: "未设置")
             }
             else -> {
-                // Handle other account security items - placeholder for now
+                view?.navigateToBlank(item.title)
             }
         }
     }

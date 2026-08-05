@@ -97,7 +97,8 @@ fun MeScreen(
     onProfileEditClicked: () -> Unit = {},
     onSettingsClicked: () -> Unit = {},
     onNoteDetailStateChanged: (Boolean) -> Unit = {},
-    onAuthorClicked: (String) -> Unit = {}
+    onAuthorClicked: (String) -> Unit = {},
+    onNavigateToBlank: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val dataLoader = remember { JsonDataLoader(context) }
@@ -183,7 +184,8 @@ fun MeScreen(
             },
             onAuthorClicked = { userId ->
                 onAuthorClicked(userId)
-            }
+            },
+            onNavigateToBlank = onNavigateToBlank
         )
         return
     }
@@ -207,7 +209,10 @@ fun MeScreen(
                     onFollowingClicked = onFollowingClicked,
                     onFansClicked = onFansClicked,
                     onEditProfileClicked = onProfileEditClicked,
-                    onSettingsClicked = onSettingsClicked
+                    onSettingsClicked = onSettingsClicked,
+                    onShareClicked = { onNavigateToBlank("分享主页") },
+                    onBrowsingHistoryClicked = { onNavigateToBlank("浏览记录") },
+                    onWalletClicked = { onNavigateToBlank("钱包") }
                 )
             }
 
@@ -243,7 +248,8 @@ fun MeScreen(
                             onNoteClicked = { noteId ->
                                 currentNoteId = noteId
                                 showNoteDetail = true
-                            }
+                            },
+                            onActionClicked = { onNavigateToBlank("发布笔记") }
                         )
 
                         1 -> CollectionsContent(
@@ -254,7 +260,8 @@ fun MeScreen(
                             },
                             onCollectClick = { noteId ->
                                 presenter.onNoteCollected(noteId)
-                            }
+                            },
+                            onActionClicked = { onNavigateToBlank("发布笔记") }
                         )
 
                         2 -> LikedNotesContent(
@@ -262,7 +269,8 @@ fun MeScreen(
                             onNoteClicked = { noteId ->
                                 currentNoteId = noteId
                                 showNoteDetail = true
-                            }
+                            },
+                            onActionClicked = { onNavigateToBlank("发布笔记") }
                         )
                     }
 
@@ -282,7 +290,10 @@ private fun ProfileHeader(
     onFollowingClicked: () -> Unit,
     onFansClicked: () -> Unit,
     onEditProfileClicked: () -> Unit,
-    onSettingsClicked: () -> Unit
+    onSettingsClicked: () -> Unit,
+    onShareClicked: () -> Unit,
+    onBrowsingHistoryClicked: () -> Unit,
+    onWalletClicked: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -292,7 +303,8 @@ private fun ProfileHeader(
     ) {
         TopActionBar(
             onEditProfileClicked = onEditProfileClicked,
-            onSettingsClicked = onSettingsClicked
+            onSettingsClicked = onSettingsClicked,
+            onShareClicked = onShareClicked
         )
 
         Spacer(modifier = Modifier.height(26.dp))
@@ -315,14 +327,18 @@ private fun ProfileHeader(
 
         Spacer(modifier = Modifier.height(18.dp))
 
-        ActionCardsSection()
+        ActionCardsSection(
+            onBrowsingHistoryClicked = onBrowsingHistoryClicked,
+            onWalletClicked = onWalletClicked
+        )
     }
 }
 
 @Composable
 private fun TopActionBar(
     onEditProfileClicked: () -> Unit,
-    onSettingsClicked: () -> Unit
+    onSettingsClicked: () -> Unit,
+    onShareClicked: () -> Unit
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -372,7 +388,7 @@ private fun TopActionBar(
             HeaderCircleButton(
                 icon = Icons.Default.Share,
                 contentDescription = "Share",
-                onClick = {}
+                onClick = onShareClicked
             )
         }
     }
@@ -539,7 +555,10 @@ private fun UserBioSection(user: User) {
 }
 
 @Composable
-private fun ActionCardsSection() {
+private fun ActionCardsSection(
+    onBrowsingHistoryClicked: () -> Unit,
+    onWalletClicked: () -> Unit
+) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -548,13 +567,15 @@ private fun ActionCardsSection() {
             title = "浏览记录",
             subtitle = "看过的笔记",
             icon = Icons.Default.Refresh,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
+            onClick = onBrowsingHistoryClicked
         )
         ActionCard(
             title = "钱包",
             subtitle = "查看详情",
             icon = Icons.Default.Star,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
+            onClick = onWalletClicked
         )
     }
 }
@@ -564,10 +585,13 @@ private fun ActionCard(
     title: String,
     subtitle: String,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit = {}
 ) {
     Surface(
-        modifier = modifier.height(76.dp),
+        modifier = modifier
+            .height(76.dp)
+            .clickable { onClick() },
         color = CardTint.copy(alpha = 0.55f),
         shape = RoundedCornerShape(22.dp)
     ) {
@@ -676,7 +700,8 @@ private fun NotesTabsSection(
 @Composable
 private fun NotesContent(
     notes: List<Note>,
-    onNoteClicked: (String) -> Unit = {}
+    onNoteClicked: (String) -> Unit = {},
+    onActionClicked: () -> Unit = {}
 ) {
     var selectedSubTab by remember { mutableIntStateOf(0) }
     val publicNotes = notes.filter { it.visibility == NoteVisibility.PUBLIC }
@@ -708,7 +733,10 @@ private fun NotesContent(
                         onNoteClicked = onNoteClicked
                     )
                 } else {
-                    EmptyGridContent(text = "还没有发布的公开笔记")
+                    EmptyGridContent(
+                        text = "还没有发布的公开笔记",
+                        onActionClicked = onActionClicked
+                    )
                 }
             }
 
@@ -720,11 +748,17 @@ private fun NotesContent(
                         onNoteClicked = onNoteClicked
                     )
                 } else {
-                    EmptyGridContent(text = "还没有发布的私密笔记")
+                    EmptyGridContent(
+                        text = "还没有发布的私密笔记",
+                        onActionClicked = onActionClicked
+                    )
                 }
             }
 
-            else -> EmptyGridContent(text = "还没有创建的合集")
+            else -> EmptyGridContent(
+                text = "还没有创建的合集",
+                onActionClicked = onActionClicked
+            )
         }
     }
 }
@@ -733,7 +767,8 @@ private fun NotesContent(
 private fun CollectionsContent(
     collections: List<Collection>,
     onNoteClicked: (String) -> Unit = {},
-    onCollectClick: (String) -> Unit = {}
+    onCollectClick: (String) -> Unit = {},
+    onActionClicked: () -> Unit = {}
 ) {
     var selectedSubTab by remember { mutableIntStateOf(0) }
 
@@ -754,10 +789,16 @@ private fun CollectionsContent(
                     onCollectClick = onCollectClick
                 )
             } else {
-                EmptyGridContent(text = "还没有收藏的笔记")
+                EmptyGridContent(
+                    text = "还没有收藏的笔记",
+                    onActionClicked = onActionClicked
+                )
             }
         } else {
-            EmptyGridContent(text = "还没有收藏的专辑")
+            EmptyGridContent(
+                text = "还没有收藏的专辑",
+                onActionClicked = onActionClicked
+            )
         }
     }
 }
@@ -800,7 +841,8 @@ private fun CollectionGrid(
 @Composable
 private fun LikedNotesContent(
     notes: List<Note>,
-    onNoteClicked: (String) -> Unit = {}
+    onNoteClicked: (String) -> Unit = {},
+    onActionClicked: () -> Unit = {}
 ) {
     if (notes.isNotEmpty()) {
         NoteGrid(
@@ -812,7 +854,10 @@ private fun LikedNotesContent(
             }
         )
     } else {
-        EmptyGridContent(text = "还没有赞过的笔记")
+        EmptyGridContent(
+            text = "还没有赞过的笔记",
+            onActionClicked = onActionClicked
+        )
     }
 }
 
@@ -1241,7 +1286,10 @@ private fun LikedNoteCard(
 }
 
 @Composable
-private fun EmptyGridContent(text: String) {
+private fun EmptyGridContent(
+    text: String,
+    onActionClicked: () -> Unit = {}
+) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -1275,7 +1323,7 @@ private fun EmptyGridContent(text: String) {
             )
 
             Button(
-                onClick = {},
+                onClick = onActionClicked,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color.White,
                     contentColor = Color.Black

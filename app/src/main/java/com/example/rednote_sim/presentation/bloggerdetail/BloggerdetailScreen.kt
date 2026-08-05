@@ -45,7 +45,8 @@ fun BloggerDetailScreen(
     userId: String,
     onBackClicked: () -> Unit = {},
     onNoteClicked: (String) -> Unit = {},
-    onMessageClicked: (String) -> Unit = {}
+    onMessageClicked: (String) -> Unit = {},
+    onNavigateToBlank: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val dataLoader = remember { JsonDataLoader(context) }
@@ -97,6 +98,10 @@ fun BloggerDetailScreen(
             currentMessageUserId = userId
             showMessageDetail = true
         }
+
+        override fun navigateToBlank(title: String) {
+            onNavigateToBlank(title)
+        }
     }
 
     LaunchedEffect(userId) {
@@ -116,7 +121,8 @@ fun BloggerDetailScreen(
             onBackClicked = {
                 showMessageDetail = false
                 currentMessageUserId = null
-            }
+            },
+            onNavigateToBlank = onNavigateToBlank
         )
     } else if (showNoteDetail && currentNoteId != null) {
         NoteDetailScreen(
@@ -131,7 +137,8 @@ fun BloggerDetailScreen(
                 // For simplicity, just close note detail and return to blogger profile
                 showNoteDetail = false
                 currentNoteId = null
-            }
+            },
+            onNavigateToBlank = onNavigateToBlank
         )
     } else {
         Column(
@@ -140,7 +147,10 @@ fun BloggerDetailScreen(
                 .background(Color.White)
         ) {
         // Top Bar
-        TopBar(onBackClicked = onBackClicked)
+        TopBar(
+            onBackClicked = onBackClicked,
+            onMoreClicked = { onNavigateToBlank("更多操作") }
+        )
         
         if (isLoading) {
             Box(
@@ -188,7 +198,8 @@ fun BloggerDetailScreen(
                             onCategorySelected = { 
                                 selectedCategory = it
                                 presenter.onFilterByCategory(it)
-                            }
+                            },
+                            onSearchClicked = { onNavigateToBlank("搜索笔记") }
                         )
                     }
                     
@@ -218,7 +229,10 @@ fun BloggerDetailScreen(
 }
 
 @Composable
-private fun TopBar(onBackClicked: () -> Unit) {
+private fun TopBar(
+    onBackClicked: () -> Unit,
+    onMoreClicked: () -> Unit
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -235,7 +249,7 @@ private fun TopBar(onBackClicked: () -> Unit) {
         
         Spacer(modifier = Modifier.weight(1f))
         
-        IconButton(onClick = { /* More options */ }) {
+        IconButton(onClick = onMoreClicked) {
             Icon(
                 imageVector = Icons.Default.MoreVert,
                 contentDescription = "More",
@@ -496,7 +510,8 @@ private fun NotesHeader(
     searchText: String,
     onSearchTextChange: (String) -> Unit,
     selectedCategory: String,
-    onCategorySelected: (String) -> Unit
+    onCategorySelected: (String) -> Unit,
+    onSearchClicked: () -> Unit
 ) {
     Column {
         // Notes title and search icon in same row
@@ -513,7 +528,7 @@ private fun NotesHeader(
             )
             
             IconButton(
-                onClick = { /* Search action */ },
+                onClick = onSearchClicked,
                 modifier = Modifier.size(24.dp)
             ) {
                 Icon(
