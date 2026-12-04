@@ -147,8 +147,15 @@ fun PostNextScreen(
                 }
                 
                 item {
-                    // Content Display
-                    PostContentDisplay(content = content)
+                    // Content Editor (replay-fixed: was display-only, forcing users to
+                    // re-edit on the previous screen; now editable in place)
+                    PostContentInput(
+                        content = content,
+                        onContentChanged = {
+                            content = it
+                            presenter.onContentChanged(it)
+                        }
+                    )
                 }
                 
                 item {
@@ -324,6 +331,31 @@ private fun PostTitleInput(
         placeholder = {
             Text(
                 text = "添加标题",
+                color = Color.Gray,
+                fontSize = 16.sp
+            )
+        },
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = Color.Transparent,
+            unfocusedBorderColor = Color.Transparent,
+            focusedTextColor = Color.Black,
+            unfocusedTextColor = Color.Black
+        ),
+        modifier = Modifier.fillMaxWidth()
+    )
+}
+
+@Composable
+private fun PostContentInput(
+    content: String,
+    onContentChanged: (String) -> Unit
+) {
+    OutlinedTextField(
+        value = content,
+        onValueChange = onContentChanged,
+        placeholder = {
+            Text(
+                text = "添加正文",
                 color = Color.Gray,
                 fontSize = 16.sp
             )

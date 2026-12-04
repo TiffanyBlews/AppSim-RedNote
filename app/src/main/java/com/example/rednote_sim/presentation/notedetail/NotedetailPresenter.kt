@@ -299,12 +299,20 @@ class NoteDetailPresenter(
 
     override fun onAddComment(noteId: String, content: String) {
         if (content.isBlank()) return
+        // replay-fixed: 同一用户连续提交完全相同内容时去重，避免执行器自动点
+        // 「发送评论」与模型手动重试叠加导致重复评论（F04-A-RN 出现 2 条「稍后细看」）。
+        val trimmedDup = content.trim()
+        val isDuplicate = comments.any {
+            it.noteId == noteId && it.author.id == "user_current" && it.content.trim() == trimmedDup
+        }
+        if (isDuplicate) return
 
         val currentUser = users.find { it.id == "user_current" }
         if (currentUser != null) {
             val newComment = Comment(
                 id = "comment_${System.currentTimeMillis()}",
-                content = content,
+                // Benchmark patch: input_text may append a newline.
+                content = content.trim(),
                 author = currentUser,
                 noteId = noteId,
                 createdAt = Date()
@@ -342,7 +350,8 @@ class NoteDetailPresenter(
 
             val newReply = Comment(
                 id = "comment_${System.currentTimeMillis()}",
-                content = content,
+                // Benchmark patch: input_text may append a newline.
+                content = content.trim(),
                 author = currentUser,
                 noteId = parentComment.noteId,
                 parentCommentId = commentId,
